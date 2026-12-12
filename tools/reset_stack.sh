@@ -34,7 +34,7 @@ docker compose up -d --no-build ts-ui-service
 sleep 30
 
 echo "== checks"
-echo "containers running: $(docker ps -q | wc -l)   (expect 30)"
+echo "containers running: $(docker ps -q --filter label=com.docker.compose.project=train-ticket-aitest | wc -l)   (expect 30)"
 bad=0; for c in $(docker ps --format '{{.Names}}' | grep -- '-ts-'); do n=$(docker logs $c 2>&1 | grep -c 'Invalid trace method config'); bad=$((bad+n)); done
 echo "invalid tracing-list warnings: $bad   (expect 0)"
 echo "admin controller in admin tracing list: $(docker inspect train-ticket-aitest-ts-admin-service-1 --format '{{range .Config.Env}}{{println .}}{{end}}' | grep -c 'AdminBasicInfoController\[')   (expect 1)"

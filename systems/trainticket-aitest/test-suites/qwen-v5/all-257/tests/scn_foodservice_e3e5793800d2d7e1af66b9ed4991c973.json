@@ -1,0 +1,173 @@
+{
+  "scenarioId": "scn_foodservice:e3e5793800d2d7e1af66b9ed4991c973",
+  "serviceName": "ts-food-service",
+  "endpoint": "/api/v1/foodservice/orders",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"stationName\":\"Shanghai\",\"storeName\":\"Central\",\"foodType\":1,\"price\":10.99,\"orderId\":\"12345678-1234-1234-1234-123456789012\",\"id\":\"12345678-1234-1234-1234-123456789012\",\"foodName\":\"Burger\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "stationName": "Shanghai",
+          "storeName": "Central",
+          "foodType": 1,
+          "price": 10.99,
+          "orderId": "12345678-1234-1234-1234-123456789012",
+          "id": "12345678-1234-1234-1234-123456789012",
+          "foodName": "Burger"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"stationName\":\"Shanghai\",\"storeName\":\"Central\",\"foodType\":1,\"price\":10.99,\"orderId\":\"12345678-1234-1234-1234-123456789012\",\"id\":\"12345678-1234-1234-1234-123456789012\",\"foodName\":\"Burger\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "stationName": "Shanghai",
+          "storeName": "Central",
+          "foodType": 1,
+          "price": 10.99,
+          "orderId": "12345678-1234-1234-1234-123456789012",
+          "id": "12345678-1234-1234-1234-123456789012",
+          "foodName": "Burger"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"stationName\":\"Shanghai\",\"storeName\":\"Central\",\"foodType\":1,\"price\":10.99,\"orderId\":\"12345678-1234-1234-1234-123456789012\",\"id\":\"12345678-1234-1234-1234-123456789012\",\"foodName\":\"Burger\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationName": "Shanghai",
+          "storeName": "Central",
+          "foodType": 1,
+          "price": 10.99,
+          "orderId": "12345678-1234-1234-1234-123456789012",
+          "id": "12345678-1234-1234-1234-123456789012",
+          "foodName": "Burger"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "rationale": "is_public is false, so ANONYMOUS requests are denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"stationName\":\"Shanghai\",\"storeName\":\"Central\",\"foodType\":1,\"price\":10.99,\"orderId\":\"12345678-1234-1234-1234-123456789012\",\"id\":\"12345678-1234-1234-1234-123456789012\",\"foodName\":\"Burger\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "stationName": "Shanghai",
+          "storeName": "Central",
+          "foodType": 1,
+          "price": 10.99,
+          "orderId": "12345678-1234-1234-1234-123456789012",
+          "id": "12345678-1234-1234-1234-123456789012",
+          "foodName": "Burger"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "The token is invalid, so the request is rejected.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-08T07:20:30.114Z",
+  "llmModel": "qwen2.5-coder:7b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "orders",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

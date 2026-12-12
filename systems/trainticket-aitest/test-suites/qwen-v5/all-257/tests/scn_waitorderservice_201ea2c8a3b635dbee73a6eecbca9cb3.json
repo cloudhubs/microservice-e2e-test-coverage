@@ -1,0 +1,174 @@
+{
+  "scenarioId": "scn_waitorderservice:201ea2c8a3b635dbee73a6eecbca9cb3",
+  "serviceName": "ts-waitorder-service",
+  "endpoint": "/api/v1/waitorderservice/order",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"price\":100,\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"550e8400-e29b-41d4-a716-446655440001\",\"seatType\":1,\"accountId\":\"550e8400-e29b-41d4-a716-446655440002\",\"from\":\"shanghai\",\"to\":\"beijing\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "price": 100,
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "550e8400-e29b-41d4-a716-446655440001",
+          "seatType": 1,
+          "accountId": "550e8400-e29b-41d4-a716-446655440002",
+          "from": "shanghai",
+          "to": "beijing",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"price\":100,\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"550e8400-e29b-41d4-a716-446655440001\",\"seatType\":1,\"accountId\":\"550e8400-e29b-41d4-a716-446655440002\",\"from\":\"shanghai\",\"to\":\"beijing\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "price": 100,
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "550e8400-e29b-41d4-a716-446655440001",
+          "seatType": 1,
+          "accountId": "550e8400-e29b-41d4-a716-446655440002",
+          "from": "shanghai",
+          "to": "beijing",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{}",
+        "bodyJson": "{\"price\":100,\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"550e8400-e29b-41d4-a716-446655440001\",\"seatType\":1,\"accountId\":\"550e8400-e29b-41d4-a716-446655440002\",\"from\":\"shanghai\",\"to\":\"beijing\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {},
+        "body": {
+          "price": 100,
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "550e8400-e29b-41d4-a716-446655440001",
+          "seatType": 1,
+          "accountId": "550e8400-e29b-41d4-a716-446655440002",
+          "from": "shanghai",
+          "to": "beijing",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "rationale": "is_public is false, so ANONYMOUS requests are denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"price\":100,\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"550e8400-e29b-41d4-a716-446655440001\",\"seatType\":1,\"accountId\":\"550e8400-e29b-41d4-a716-446655440002\",\"from\":\"shanghai\",\"to\":\"beijing\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "price": 100,
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "550e8400-e29b-41d4-a716-446655440001",
+          "seatType": 1,
+          "accountId": "550e8400-e29b-41d4-a716-446655440002",
+          "from": "shanghai",
+          "to": "beijing",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "The token is invalid, so the request is rejected.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-09T04:21:06.452Z",
+  "llmModel": "qwen2.5-coder:7b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "order",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}
