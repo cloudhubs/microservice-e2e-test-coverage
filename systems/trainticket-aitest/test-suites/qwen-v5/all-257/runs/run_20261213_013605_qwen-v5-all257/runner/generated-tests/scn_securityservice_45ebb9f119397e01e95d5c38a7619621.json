@@ -1,0 +1,213 @@
+{
+  "scenarioId": "scn_securityservice:45ebb9f119397e01e95d5c38a7619621",
+  "serviceName": "ts-security-service",
+  "endpoint": "/api/v1/securityservice/securityConfigs",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/securityservice/securityConfigs",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"securityProperties\":{\"authorizationRules\":[{\"authorities\":[\"ROLE_ADMIN\"],\"method\":\"GET\",\"paths\":[\"/api/v1/securityservice/securityConfigs\"]}]},\"value\":\"example-value\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-name\",\"description\":\"example-description\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "securityProperties": {
+            "authorizationRules": [
+              {
+                "authorities": [
+                  "ROLE_ADMIN"
+                ],
+                "method": "GET",
+                "paths": [
+                  "/api/v1/securityservice/securityConfigs"
+                ]
+              }
+            ]
+          },
+          "value": "example-value",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "example-name",
+          "description": "example-description"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/securityservice/securityConfigs",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"securityProperties\":{\"authorizationRules\":[{\"authorities\":[\"ROLE_USER\"],\"method\":\"GET\",\"paths\":[\"/api/v1/securityservice/securityConfigs\"]}]},\"value\":\"example-value\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-name\",\"description\":\"example-description\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "securityProperties": {
+            "authorizationRules": [
+              {
+                "authorities": [
+                  "ROLE_USER"
+                ],
+                "method": "GET",
+                "paths": [
+                  "/api/v1/securityservice/securityConfigs"
+                ]
+              }
+            ]
+          },
+          "value": "example-value",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "example-name",
+          "description": "example-description"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/securityservice/securityConfigs",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"securityProperties\":{\"authorizationRules\":[{\"authorities\":[\"ROLE_ADMIN\"],\"method\":\"GET\",\"paths\":[\"/api/v1/securityservice/securityConfigs\"]}]},\"value\":\"example-value\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-name\",\"description\":\"example-description\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "securityProperties": {
+            "authorizationRules": [
+              {
+                "authorities": [
+                  "ROLE_ADMIN"
+                ],
+                "method": "GET",
+                "paths": [
+                  "/api/v1/securityservice/securityConfigs"
+                ]
+              }
+            ]
+          },
+          "value": "example-value",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "example-name",
+          "description": "example-description"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "rationale": "is_public is false, so ANONYMOUS requests are denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/securityservice/securityConfigs",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"securityProperties\":{\"authorizationRules\":[{\"authorities\":[\"ROLE_ADMIN\"],\"method\":\"GET\",\"paths\":[\"/api/v1/securityservice/securityConfigs\"]}]},\"value\":\"example-value\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-name\",\"description\":\"example-description\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "securityProperties": {
+            "authorizationRules": [
+              {
+                "authorities": [
+                  "ROLE_ADMIN"
+                ],
+                "method": "GET",
+                "paths": [
+                  "/api/v1/securityservice/securityConfigs"
+                ]
+              }
+            ]
+          },
+          "value": "example-value",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "example-name",
+          "description": "example-description"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN is rejected with a 401 status.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-08T22:50:54.736Z",
+  "llmModel": "qwen2.5-coder:7b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "securityConfigs",
+    "isIdempotent": false,
+    "sensitivityType": "INTERNAL",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

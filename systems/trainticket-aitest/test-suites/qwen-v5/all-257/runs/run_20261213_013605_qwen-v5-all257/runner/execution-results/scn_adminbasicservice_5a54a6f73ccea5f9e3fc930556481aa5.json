@@ -1,0 +1,415 @@
+{
+  "scenarioId": "scn_adminbasicservice:5a54a6f73ccea5f9e3fc930556481aa5",
+  "serviceName": "ts-adminbasic-service",
+  "endpoint": "/api/v1/adminbasicservice/adminbasic/trains",
+  "method": "GET",
+  "executedAt": "2026-12-13T01:36:30.673Z",
+  "baseUrl": "http://localhost:8888",
+  "totalTestCases": 4,
+  "passed": 4,
+  "failed": 0,
+  "testCaseResults": [
+    {
+      "role": "ROLE_ADMIN",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:36:30 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "success",
+          "data": [
+            {
+              "id": "0223c1ff-bfd4-415a-8f7d-8417f469f43c",
+              "name": "GaoTieOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 250
+            },
+            {
+              "id": "2c59a47d-a801-4fa6-b607-f5eaba5ba8d0",
+              "name": "TeKuai",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "47bc61ce-5598-4ba0-9b87-74ec84f4d39a",
+              "name": "DongCheOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 180
+            },
+            {
+              "id": "ad99855d-4a60-407b-bb5e-7cab02c1be7c",
+              "name": "KuaiSu",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 90
+            },
+            {
+              "id": "dc362bbb-5278-492e-8b73-24e2f4abf39b",
+              "name": "ZhiDa",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "df794c61-d238-42cc-a151-a28cf621dc72",
+              "name": "GaoTieTwo",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 200
+            }
+          ]
+        },
+        "responseTimeMs": 41.194822000000045,
+        "bodySizeBytes": 843,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ROLE_USER",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:36:30 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "success",
+          "data": [
+            {
+              "id": "0223c1ff-bfd4-415a-8f7d-8417f469f43c",
+              "name": "GaoTieOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 250
+            },
+            {
+              "id": "2c59a47d-a801-4fa6-b607-f5eaba5ba8d0",
+              "name": "TeKuai",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "47bc61ce-5598-4ba0-9b87-74ec84f4d39a",
+              "name": "DongCheOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 180
+            },
+            {
+              "id": "ad99855d-4a60-407b-bb5e-7cab02c1be7c",
+              "name": "KuaiSu",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 90
+            },
+            {
+              "id": "dc362bbb-5278-492e-8b73-24e2f4abf39b",
+              "name": "ZhiDa",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "df794c61-d238-42cc-a151-a28cf621dc72",
+              "name": "GaoTieTwo",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 200
+            }
+          ]
+        },
+        "responseTimeMs": 25.788279999999986,
+        "bodySizeBytes": 843,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ANONYMOUS",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:36:30 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "success",
+          "data": [
+            {
+              "id": "0223c1ff-bfd4-415a-8f7d-8417f469f43c",
+              "name": "GaoTieOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 250
+            },
+            {
+              "id": "2c59a47d-a801-4fa6-b607-f5eaba5ba8d0",
+              "name": "TeKuai",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "47bc61ce-5598-4ba0-9b87-74ec84f4d39a",
+              "name": "DongCheOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 180
+            },
+            {
+              "id": "ad99855d-4a60-407b-bb5e-7cab02c1be7c",
+              "name": "KuaiSu",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 90
+            },
+            {
+              "id": "dc362bbb-5278-492e-8b73-24e2f4abf39b",
+              "name": "ZhiDa",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "df794c61-d238-42cc-a151-a28cf621dc72",
+              "name": "GaoTieTwo",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 200
+            }
+          ]
+        },
+        "responseTimeMs": 34.892525999999975,
+        "bodySizeBytes": 843,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      }
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "passed": true,
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "actual": {
+        "statusCode": 403,
+        "headers": {
+          "content-length": "0",
+          "date": "Sun, 13 Dec 2026 01:36:30 GMT",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": "",
+        "responseTimeMs": 9.794527000000016,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": true,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 401,
+          "actualStatus": 403,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    }
+  ],
+  "summary": {
+    "overallPassed": true,
+    "failureReasons": [],
+    "executionTimeMs": 393
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "scenarioId": "scn_stationservice:caff0f7694662fce2b69336a16325a49",
+  "serviceName": "ts-station-service",
+  "endpoint": "/api/v1/stationservice/stations",
+  "method": "GET",
+  "executedAt": "2026-12-13T01:42:13.666Z",
+  "baseUrl": "http://localhost:8888",
+  "totalTestCases": 4,
+  "passed": 3,
+  "failed": 1,
+  "testCaseResults": [
+    {
+      "role": "ROLE_ADMIN",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:42:13 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Find all content",
+          "data": [
+            {
+              "id": "06a7fec4-a801-48e0-b820-e6afbc78be56",
+              "name": "beijing",
+              "stayTime": 10
+            },
+            {
+              "id": "1d51ddd9-68fa-4fca-9e88-945f23cd4048",
+              "name": "hangzhou",
+              "stayTime": 9
+            },
+            {
+              "id": "2084f86e-6f1a-475c-b947-41c864e6fe86",
+              "name": "jinan",
+              "stayTime": 5
+            },
+            {
+              "id": "222d99bd-b620-45c5-9cdb-cf49ae5c0014",
+              "name": "zhenjiang",
+              "stayTime": 2
+            },
+            {
+              "id": "3d6b63d4-271e-4b66-a1c7-765aea732a72",
+              "name": "shanghaihongqiao",
+              "stayTime": 10
+            },
+            {
+              "id": "86b5ad18-eaf9-41d9-ae29-c2633d6e8726",
+              "name": "suzhou",
+              "stayTime": 3
+            },
+            {
+              "id": "91a4c4fe-17a5-4ab0-adaf-f8830148599c",
+              "name": "wuxi",
+              "stayTime": 3
+            },
+            {
+              "id": "98ac6ac0-503b-449b-bdf7-e176a4d9712a",
+              "name": "xuzhou",
+              "stayTime": 7
+            },
+            {
+              "id": "98d4b89f-3511-4f11-acfc-bd49ba76cf03",
+              "name": "nanjing",
+              "stayTime": 8
+            },
+            {
+              "id": "ab5dc546-81b3-4352-83bf-40a7f1fbaaaf",
+              "name": "shijiazhuang",
+              "stayTime": 8
+            },
+            {
+              "id": "c34de9ba-aa94-4e86-8f83-8025bd948a12",
+              "name": "jiaxingnan",
+              "stayTime": 2
+            },
+            {
+              "id": "d9724a96-3256-4967-a31a-145a716526b6",
+              "name": "taiyuan",
+              "stayTime": 5
+            },
+            {
+              "id": "f3830441-e778-4284-aa4e-5d0374c1874a",
+              "name": "shanghai",
+              "stayTime": 10
+            }
+          ]
+        },
+        "responseTimeMs": 13.93744300000003,
+        "bodySizeBytes": 1051,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ROLE_USER",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:42:13 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Find all content",
+          "data": [
+            {
+              "id": "06a7fec4-a801-48e0-b820-e6afbc78be56",
+              "name": "beijing",
+              "stayTime": 10
+            },
+            {
+              "id": "1d51ddd9-68fa-4fca-9e88-945f23cd4048",
+              "name": "hangzhou",
+              "stayTime": 9
+            },
+            {
+              "id": "2084f86e-6f1a-475c-b947-41c864e6fe86",
+              "name": "jinan",
+              "stayTime": 5
+            },
+            {
+              "id": "222d99bd-b620-45c5-9cdb-cf49ae5c0014",
+              "name": "zhenjiang",
+              "stayTime": 2
+            },
+            {
+              "id": "3d6b63d4-271e-4b66-a1c7-765aea732a72",
+              "name": "shanghaihongqiao",
+              "stayTime": 10
+            },
+            {
+              "id": "86b5ad18-eaf9-41d9-ae29-c2633d6e8726",
+              "name": "suzhou",
+              "stayTime": 3
+            },
+            {
+              "id": "91a4c4fe-17a5-4ab0-adaf-f8830148599c",
+              "name": "wuxi",
+              "stayTime": 3
+            },
+            {
+              "id": "98ac6ac0-503b-449b-bdf7-e176a4d9712a",
+              "name": "xuzhou",
+              "stayTime": 7
+            },
+            {
+              "id": "98d4b89f-3511-4f11-acfc-bd49ba76cf03",
+              "name": "nanjing",
+              "stayTime": 8
+            },
+            {
+              "id": "ab5dc546-81b3-4352-83bf-40a7f1fbaaaf",
+              "name": "shijiazhuang",
+              "stayTime": 8
+            },
+            {
+              "id": "c34de9ba-aa94-4e86-8f83-8025bd948a12",
+              "name": "jiaxingnan",
+              "stayTime": 2
+            },
+            {
+              "id": "d9724a96-3256-4967-a31a-145a716526b6",
+              "name": "taiyuan",
+              "stayTime": 5
+            },
+            {
+              "id": "f3830441-e778-4284-aa4e-5d0374c1874a",
+              "name": "shanghai",
+              "stayTime": 10
+            }
+          ]
+        },
+        "responseTimeMs": 14.549771000000078,
+        "bodySizeBytes": 1051,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ANONYMOUS",
+      "passed": false,
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:42:13 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Find all content",
+          "data": [
+            {
+              "id": "06a7fec4-a801-48e0-b820-e6afbc78be56",
+              "name": "beijing",
+              "stayTime": 10
+            },
+            {
+              "id": "1d51ddd9-68fa-4fca-9e88-945f23cd4048",
+              "name": "hangzhou",
+              "stayTime": 9
+            },
+            {
+              "id": "2084f86e-6f1a-475c-b947-41c864e6fe86",
+              "name": "jinan",
+              "stayTime": 5
+            },
+            {
+              "id": "222d99bd-b620-45c5-9cdb-cf49ae5c0014",
+              "name": "zhenjiang",
+              "stayTime": 2
+            },
+            {
+              "id": "3d6b63d4-271e-4b66-a1c7-765aea732a72",
+              "name": "shanghaihongqiao",
+              "stayTime": 10
+            },
+            {
+              "id": "86b5ad18-eaf9-41d9-ae29-c2633d6e8726",
+              "name": "suzhou",
+              "stayTime": 3
+            },
+            {
+              "id": "91a4c4fe-17a5-4ab0-adaf-f8830148599c",
+              "name": "wuxi",
+              "stayTime": 3
+            },
+            {
+              "id": "98ac6ac0-503b-449b-bdf7-e176a4d9712a",
+              "name": "xuzhou",
+              "stayTime": 7
+            },
+            {
+              "id": "98d4b89f-3511-4f11-acfc-bd49ba76cf03",
+              "name": "nanjing",
+              "stayTime": 8
+            },
+            {
+              "id": "ab5dc546-81b3-4352-83bf-40a7f1fbaaaf",
+              "name": "shijiazhuang",
+              "stayTime": 8
+            },
+            {
+              "id": "c34de9ba-aa94-4e86-8f83-8025bd948a12",
+              "name": "jiaxingnan",
+              "stayTime": 2
+            },
+            {
+              "id": "d9724a96-3256-4967-a31a-145a716526b6",
+              "name": "taiyuan",
+              "stayTime": 5
+            },
+            {
+              "id": "f3830441-e778-4284-aa4e-5d0374c1874a",
+              "name": "shanghai",
+              "stayTime": 10
+            }
+          ]
+        },
+        "responseTimeMs": 14.307850999999914,
+        "bodySizeBytes": 1051,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 403,
+          "actualStatus": 200,
+          "statusInRange": false,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "mismatchDetails": "Expected status 403 (4xx), got 200"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "passed": true,
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "actual": {
+        "statusCode": 403,
+        "headers": {
+          "content-length": "0",
+          "date": "Sun, 13 Dec 2026 01:42:13 GMT",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": "",
+        "responseTimeMs": 8.057477000000063,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": true,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 401,
+          "actualStatus": 403,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    }
+  ],
+  "summary": {
+    "overallPassed": false,
+    "failureReasons": [
+      "ANONYMOUS: Expected status 403 (4xx), got 200"
+    ],
+    "executionTimeMs": 278
+  }
+}

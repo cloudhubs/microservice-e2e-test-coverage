@@ -1,0 +1,191 @@
+{
+  "scenarioId": "scn_notifyservice:be4649dca5c61b3312a9888dd6af7dae",
+  "serviceName": "ts-notify-service",
+  "endpoint": "/api/v1/notifyservice/notification/order_cancel_success",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"startPlace\":\"Shanghai\",\"price\":100,\"username\":\"Alice Zhang\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"email\":\"alice@example.com\",\"startTime\":\"2026-12-01T10:00:00Z\",\"orderNumber\":\"ORD12345\",\"endPlace\":\"Beijing\",\"seatNumber\":\"A1\",\"seatClass\":\"Economy\",\"sendStatus\":\"Sent\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "startPlace": "Shanghai",
+          "price": 100,
+          "username": "Alice Zhang",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "email": "alice@example.com",
+          "startTime": "2026-12-01T10:00:00Z",
+          "orderNumber": "ORD12345",
+          "endPlace": "Beijing",
+          "seatNumber": "A1",
+          "seatClass": "Economy",
+          "sendStatus": "Sent",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"startPlace\":\"Shanghai\",\"price\":100,\"username\":\"Bob Smith\",\"id\":\"550e8400-e29b-41d4-a716-446655440001\",\"email\":\"bob@example.com\",\"startTime\":\"2026-12-01T10:00:00Z\",\"orderNumber\":\"ORD12346\",\"endPlace\":\"Beijing\",\"seatNumber\":\"B2\",\"seatClass\":\"Business\",\"sendStatus\":\"Sent\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "startPlace": "Shanghai",
+          "price": 100,
+          "username": "Bob Smith",
+          "id": "550e8400-e29b-41d4-a716-446655440001",
+          "email": "bob@example.com",
+          "startTime": "2026-12-01T10:00:00Z",
+          "orderNumber": "ORD12346",
+          "endPlace": "Beijing",
+          "seatNumber": "B2",
+          "seatClass": "Business",
+          "sendStatus": "Sent",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"Shanghai\",\"price\":100,\"username\":\"Charlie Lee\",\"id\":\"550e8400-e29b-41d4-a716-446655440002\",\"email\":\"charlie@example.com\",\"startTime\":\"2026-12-01T10:00:00Z\",\"orderNumber\":\"ORD12347\",\"endPlace\":\"Beijing\",\"seatNumber\":\"C3\",\"seatClass\":\"First\",\"sendStatus\":\"Sent\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "Shanghai",
+          "price": 100,
+          "username": "Charlie Lee",
+          "id": "550e8400-e29b-41d4-a716-446655440002",
+          "email": "charlie@example.com",
+          "startTime": "2026-12-01T10:00:00Z",
+          "orderNumber": "ORD12347",
+          "endPlace": "Beijing",
+          "seatNumber": "C3",
+          "seatClass": "First",
+          "sendStatus": "Sent",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is true, so anonymous access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"startPlace\":\"Shanghai\",\"price\":100,\"username\":\"David Kim\",\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"email\":\"david@example.com\",\"startTime\":\"2026-12-01T10:00:00Z\",\"orderNumber\":\"ORD12348\",\"endPlace\":\"Beijing\",\"seatNumber\":\"D4\",\"seatClass\":\"Economy\",\"sendStatus\":\"Sent\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "startPlace": "Shanghai",
+          "price": 100,
+          "username": "David Kim",
+          "id": "550e8400-e29b-41d4-a716-446655440003",
+          "email": "david@example.com",
+          "startTime": "2026-12-01T10:00:00Z",
+          "orderNumber": "ORD12348",
+          "endPlace": "Beijing",
+          "seatNumber": "D4",
+          "seatClass": "Economy",
+          "sendStatus": "Sent",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "The token is invalid, so access is denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-08T07:34:49.479Z",
+  "llmModel": "qwen2.5-coder:7b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "order_cancel_success",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

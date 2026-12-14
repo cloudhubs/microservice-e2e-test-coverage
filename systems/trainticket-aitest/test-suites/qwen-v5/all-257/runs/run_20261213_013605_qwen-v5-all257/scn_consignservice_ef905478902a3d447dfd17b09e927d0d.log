@@ -1,0 +1,9 @@
+[2026-12-13T01:38:20.960Z] [INFO] Executing tests for: /api/v1/consignservice/consigns
+[2026-12-13T01:38:20.960Z] [INFO] Base URL: http://localhost:8888
+  ✓ PASS ROLE_ADMIN (200)
+  ✓ PASS ROLE_USER (200)
+  ✓ PASS ANONYMOUS (403)
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 4/4 passed (100%)
+[2026-12-13T01:38:21.299Z] [SUCCESS] All tests passed!

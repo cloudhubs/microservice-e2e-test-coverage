@@ -1,0 +1,547 @@
+{
+  "scenarioId": "scn_trainfoodservice:a65de858d635760883627b3e9c96f5fd",
+  "serviceName": "ts-trainfood-service",
+  "endpoint": "/api/v1/trainfoodservice/trainfoods",
+  "method": "GET",
+  "executedAt": "2026-12-13T01:42:21.067Z",
+  "baseUrl": "http://localhost:8888",
+  "totalTestCases": 4,
+  "passed": 4,
+  "failed": 0,
+  "testCaseResults": [
+    {
+      "role": "ROLE_ADMIN",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:42:20 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Success",
+          "data": [
+            {
+              "id": "805f4826-cd57-45ec-b083-6d290cc12d22",
+              "tripId": "D1345",
+              "foodList": [
+                {
+                  "foodName": "Spicy hot noodles",
+                  "price": 5
+                },
+                {
+                  "foodName": "Soup",
+                  "price": 3.7
+                },
+                {
+                  "foodName": "Oily bean curd",
+                  "price": 2
+                }
+              ]
+            },
+            {
+              "id": "16f11669-ce1c-4c6e-95e0-bdfb08537431",
+              "tripId": "G1234",
+              "foodList": [
+                {
+                  "foodName": "Pork Chop with rice",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Egg Soup",
+                  "price": 3.2
+                }
+              ]
+            },
+            {
+              "id": "d3cee232-3386-4d83-b6f2-c98c42543cd2",
+              "tripId": "G1235",
+              "foodList": [
+                {
+                  "foodName": "Beef with rice",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Soup",
+                  "price": 3.7
+                },
+                {
+                  "foodName": "Pork pickled mustard green noodles",
+                  "price": 10
+                }
+              ]
+            },
+            {
+              "id": "21add965-db8d-4042-bf5a-8598ffef258e",
+              "tripId": "G1236",
+              "foodList": [
+                {
+                  "foodName": "Seafood noodles",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Glutinous rice",
+                  "price": 0.9
+                },
+                {
+                  "foodName": "Dumplings",
+                  "price": 5.5
+                }
+              ]
+            },
+            {
+              "id": "09f56d85-4fc4-4edc-a738-7362466dc1ea",
+              "tripId": "G1237",
+              "foodList": [
+                {
+                  "foodName": "Spring rolls",
+                  "price": 1.5
+                },
+                {
+                  "foodName": "Vegetable soup",
+                  "price": 0.8
+                },
+                {
+                  "foodName": "Rice and vegetable roll",
+                  "price": 1
+                }
+              ]
+            }
+          ]
+        },
+        "responseTimeMs": 45.47538000000003,
+        "bodySizeBytes": 1003,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ROLE_USER",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:42:20 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Success",
+          "data": [
+            {
+              "id": "805f4826-cd57-45ec-b083-6d290cc12d22",
+              "tripId": "D1345",
+              "foodList": [
+                {
+                  "foodName": "Spicy hot noodles",
+                  "price": 5
+                },
+                {
+                  "foodName": "Soup",
+                  "price": 3.7
+                },
+                {
+                  "foodName": "Oily bean curd",
+                  "price": 2
+                }
+              ]
+            },
+            {
+              "id": "16f11669-ce1c-4c6e-95e0-bdfb08537431",
+              "tripId": "G1234",
+              "foodList": [
+                {
+                  "foodName": "Pork Chop with rice",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Egg Soup",
+                  "price": 3.2
+                }
+              ]
+            },
+            {
+              "id": "d3cee232-3386-4d83-b6f2-c98c42543cd2",
+              "tripId": "G1235",
+              "foodList": [
+                {
+                  "foodName": "Beef with rice",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Soup",
+                  "price": 3.7
+                },
+                {
+                  "foodName": "Pork pickled mustard green noodles",
+                  "price": 10
+                }
+              ]
+            },
+            {
+              "id": "21add965-db8d-4042-bf5a-8598ffef258e",
+              "tripId": "G1236",
+              "foodList": [
+                {
+                  "foodName": "Seafood noodles",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Glutinous rice",
+                  "price": 0.9
+                },
+                {
+                  "foodName": "Dumplings",
+                  "price": 5.5
+                }
+              ]
+            },
+            {
+              "id": "09f56d85-4fc4-4edc-a738-7362466dc1ea",
+              "tripId": "G1237",
+              "foodList": [
+                {
+                  "foodName": "Spring rolls",
+                  "price": 1.5
+                },
+                {
+                  "foodName": "Vegetable soup",
+                  "price": 0.8
+                },
+                {
+                  "foodName": "Rice and vegetable roll",
+                  "price": 1
+                }
+              ]
+            }
+          ]
+        },
+        "responseTimeMs": 17.091998999999987,
+        "bodySizeBytes": 1003,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ANONYMOUS",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 13 Dec 2026 01:42:20 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Success",
+          "data": [
+            {
+              "id": "805f4826-cd57-45ec-b083-6d290cc12d22",
+              "tripId": "D1345",
+              "foodList": [
+                {
+                  "foodName": "Spicy hot noodles",
+                  "price": 5
+                },
+                {
+                  "foodName": "Soup",
+                  "price": 3.7
+                },
+                {
+                  "foodName": "Oily bean curd",
+                  "price": 2
+                }
+              ]
+            },
+            {
+              "id": "16f11669-ce1c-4c6e-95e0-bdfb08537431",
+              "tripId": "G1234",
+              "foodList": [
+                {
+                  "foodName": "Pork Chop with rice",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Egg Soup",
+                  "price": 3.2
+                }
+              ]
+            },
+            {
+              "id": "d3cee232-3386-4d83-b6f2-c98c42543cd2",
+              "tripId": "G1235",
+              "foodList": [
+                {
+                  "foodName": "Beef with rice",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Soup",
+                  "price": 3.7
+                },
+                {
+                  "foodName": "Pork pickled mustard green noodles",
+                  "price": 10
+                }
+              ]
+            },
+            {
+              "id": "21add965-db8d-4042-bf5a-8598ffef258e",
+              "tripId": "G1236",
+              "foodList": [
+                {
+                  "foodName": "Seafood noodles",
+                  "price": 9.5
+                },
+                {
+                  "foodName": "Glutinous rice",
+                  "price": 0.9
+                },
+                {
+                  "foodName": "Dumplings",
+                  "price": 5.5
+                }
+              ]
+            },
+            {
+              "id": "09f56d85-4fc4-4edc-a738-7362466dc1ea",
+              "tripId": "G1237",
+              "foodList": [
+                {
+                  "foodName": "Spring rolls",
+                  "price": 1.5
+                },
+                {
+                  "foodName": "Vegetable soup",
+                  "price": 0.8
+                },
+                {
+                  "foodName": "Rice and vegetable roll",
+                  "price": 1
+                }
+              ]
+            }
+          ]
+        },
+        "responseTimeMs": 14.850458000000003,
+        "bodySizeBytes": 1003,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      }
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "passed": true,
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "actual": {
+        "statusCode": 403,
+        "headers": {
+          "content-length": "0",
+          "date": "Sun, 13 Dec 2026 01:42:20 GMT",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": "",
+        "responseTimeMs": 7.938784000000055,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": true,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 401,
+          "actualStatus": 403,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    }
+  ],
+  "summary": {
+    "overallPassed": true,
+    "failureReasons": [],
+    "executionTimeMs": 308
+  }
+}
