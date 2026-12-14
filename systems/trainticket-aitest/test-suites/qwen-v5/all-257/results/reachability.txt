@@ -1,0 +1,39 @@
+### static call graph (reachability.py)
+== ALL methods
+   controller     232 /  363 =  63.9%
+   service_impl   238 /  989 =  24.1%
+   repository      64 /  353 =  18.1%
+   ALL            534 / 1705 =  31.3%
+== reachable from ANY controller
+   controller     232 /  363 =  63.9%
+   service_impl   238 /  431 =  55.2%
+   repository      63 /  120 =  52.5%
+   ALL            533 /  914 =  58.3%
+== reachable from the 232 controllers the tests reached
+   controller     232 /  264 =  87.9%
+   service_impl   238 /  324 =  73.5%
+   repository      63 /   99 =  63.6%
+   ALL            533 /  687 =  77.6%
+
+### through the public routes (reachability_routing.py)
+routes 20 | endpoints 365 | routable from outside 256 | listeners 2
+call sites 364 | matched to an endpoint 364 | no matching endpoint 0
+controller methods: parsed from source 363 | in method lists 363
+reachable from the public routes: {'controller': 258, 'service_impl': 316, 'repository': 81} total 655 of 1705
+qwen-v5/all-257/runs/run_20261213_013605_qwen-v5-all257      run  534 | of routable  534/655 = 81.5% | of reachable from hit controllers 533/626 = 85.1% | RUN BUT CALLED UNREACHABLE 0
+check: methods run in any set but not reachable in this model: 0
+excluded methods 1050 | same Class.method exists in a reachable copy 897
+
+### repository operations (crud_coverage.py)
+== repository methods called anywhere in the static graph
+   RETRIEVE                 60 /  230 =  26.1%
+   CREATE/UPDATE (save)     20 /   80 =  25.0%
+   DELETE                    7 /   50 =  14.0%
+== ... reachable from any controller
+   RETRIEVE                 59 /  101 =  58.4%
+   CREATE/UPDATE (save)     19 /   34 =  55.9%
+   DELETE                    7 /   25 =  28.0%
+== ... reachable from the controllers the tests reached
+   RETRIEVE                 59 /   83 =  71.1%
+   CREATE/UPDATE (save)     19 /   28 =  67.9%
+   DELETE                    7 /   22 =  31.8%
