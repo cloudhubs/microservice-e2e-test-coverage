@@ -1,0 +1,11 @@
+[2026-12-20T08:03:33.330Z] [INFO] Executing tests for: /api/v1/users/getAllUser
+[2026-12-20T08:03:33.330Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 200, got 0
+  ✗ FAIL ROLE_USER expected 403, got 0
+  ✗ FAIL ANONYMOUS expected 200, got 0
+  ✗ FAIL ANONYMOUS expected 403, got 0
+  ✗ FAIL INVALID_TOKEN expected 401, got 0
+
+  Summary: 0/5 passed (0%)
+  5 test(s) failed
+[2026-12-20T08:03:33.550Z] [WARN] Some tests failed

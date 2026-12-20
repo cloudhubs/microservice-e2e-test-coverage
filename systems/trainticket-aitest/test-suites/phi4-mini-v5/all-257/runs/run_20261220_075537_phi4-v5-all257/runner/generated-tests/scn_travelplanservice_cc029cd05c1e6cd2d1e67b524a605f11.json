@@ -1,0 +1,228 @@
+{
+  "scenarioId": "scn_travelplanservice:cc029cd05c1e6cd2d1e67b524a605f11",
+  "serviceName": "ts-travelplan-service",
+  "endpoint": "/api/v1/travelplanservice/travelPlan/quickest",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelplanservice/travelPlan/quickest",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"departureTime\":\"<value>\",\"endPlace\":\"<value>\",\"startPlace\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "departureTime": "<value>",
+          "endPlace": "<value>",
+          "startPlace": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service 'routeplanservice:c64ff8d3d2272f2515cd302c7c3bc229' denies access, causing an under-permissive downstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelplanservice/travelPlan/quickest",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"departureTime\":\"<value>\",\"endPlace\":\"<value>\",\"startPlace\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "departureTime": "<value>",
+          "endPlace": "<value>",
+          "startPlace": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in allowed_roles but the downstream service 'routeplanservice:c64ff8d3d2272f2515cd302c7c3bc229' denies access, causing an under-permissive downstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelplanservice/travelPlan/quickest",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"departureTime\":\"<value>\",\"endPlace\":\"<value>\",\"startPlace\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "departureTime": "<value>",
+          "endPlace": "<value>",
+          "startPlace": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in denied_roles, which is consistent with the expected behavior of being denied access.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelplanservice/travelPlan/quickest",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"departureTime\":\"<value>\",\"endPlace\":\"<value>\",\"startPlace\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "departureTime": "<value>",
+          "endPlace": "<value>",
+          "startPlace": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles, which is consistent with the expected behavior of being denied access.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelplanservice/travelPlan/quickest",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"NONE\"}",
+        "bodyJson": "{\"departureTime\":\"<value>\",\"endPlace\":\"<value>\",\"startPlace\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "NONE"
+        },
+        "body": {
+          "departureTime": "<value>",
+          "endPlace": "<value>",
+          "startPlace": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is public, so anonymous access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelplanservice/travelPlan/quickest",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"departureTime\":\"<value>\",\"endPlace\":\"<value>\",\"startPlace\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "departureTime": "<value>",
+          "endPlace": "<value>",
+          "startPlace": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid token is used, which should result in an unauthorized response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T21:01:26.906Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "quickest",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

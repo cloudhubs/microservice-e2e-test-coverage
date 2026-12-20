@@ -1,0 +1,167 @@
+{
+  "scenarioId": "scn_contactservice:26d9e457e06a96301a04eda21bc2e706",
+  "serviceName": "ts-contact-service",
+  "endpoint": "/api/v1/contactservice/contacts",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS should not be allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should not be allowed, expecting 401.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T04:43:26.726Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "contacts",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

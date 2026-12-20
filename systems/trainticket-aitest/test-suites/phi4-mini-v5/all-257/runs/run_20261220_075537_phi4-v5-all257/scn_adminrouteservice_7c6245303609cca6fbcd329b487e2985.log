@@ -1,0 +1,13 @@
+[2026-12-20T07:56:37.959Z] [INFO] Executing tests for: /api/v1/adminrouteservice/adminroute
+[2026-12-20T07:56:37.959Z] [INFO] Base URL: http://localhost:8888
+  ✓ PASS ROLE_ADMIN (403)
+  ✓ PASS ROLE_ADMIN (403)
+  ✓ PASS ROLE_USER (403)
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS ANONYMOUS (403)
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 6/7 passed (86%)
+  1 test(s) failed
+[2026-12-20T07:56:38.428Z] [WARN] Some tests failed

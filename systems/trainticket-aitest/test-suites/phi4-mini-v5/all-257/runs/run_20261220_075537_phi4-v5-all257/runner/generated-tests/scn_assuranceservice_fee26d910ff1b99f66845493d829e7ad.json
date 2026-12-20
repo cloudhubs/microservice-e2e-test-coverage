@@ -1,0 +1,215 @@
+{
+  "scenarioId": "scn_assuranceservice:fee26d910ff1f6f8f1f9a9f8d9f8f",
+  "serviceName": "ts-assurance-service",
+  "endpoint": "/api/v1/assuranceservice/assurances/{assuranceId}/{orderId}/{typeIndex}",
+  "method": "PATCH",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PATCH",
+        "url": "/api/v1/assuranceservice/assurances/550e8400-e29b-41d4-a716-446655440000/123/1",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"field1\":\"value1\",\"field2\":\"value2\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "assuranceId",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          },
+          {
+            "name": "orderId",
+            "value": "123",
+            "type": "Long"
+          },
+          {
+            "name": "typeIndex",
+            "value": "1",
+            "type": "int"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "field1": "value1",
+          "field2": "value2"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PATCH",
+        "url": "/api/v1/assuranceservice/assurances/550e8400-e29b-41d4-a716-446655440000/123/1",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"field1\":\"value1\",\"field2\":\"value2\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "assuranceId",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          },
+          {
+            "name": "orderId",
+            "value": "123",
+            "type": "Long"
+          },
+          {
+            "name": "typeIndex",
+            "value": "1",
+            "type": "int"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "field1": "value1",
+          "field2": "value2"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PATCH",
+        "url": "/api/v1/assuranceservice/assurances/550e8400-e29b-41d4-a716-446655440000/123/1",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"field1\":\"value1\",\"field2\":\"value2\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [
+          {
+            "name": "assuranceId",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          },
+          {
+            "name": "orderId",
+            "value": "123",
+            "type": "Long"
+          },
+          {
+            "name": "typeIndex",
+            "value": "1",
+            "type": "int"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "field1": "value1",
+          "field2": "value2"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access is not allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PATCH",
+        "url": "/api/v1/assuranceservice/assurances/550e8400-e29b-41d4-a716-446655440000/123/1",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"field1\":\"value1\",\"field2\":\"value2\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [
+          {
+            "name": "assuranceId",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          },
+          {
+            "name": "orderId",
+            "value": "123",
+            "type": "Long"
+          },
+          {
+            "name": "typeIndex",
+            "value": "1",
+            "type": "int"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "field1": "value1",
+          "field2": "value2"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should result in an authentication error.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-18T22:23:24.153Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "{typeIndex}",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

@@ -1,0 +1,10 @@
+[2026-12-20T07:56:00.850Z] [INFO] Executing tests for: /api/v1/adminbasicservice/adminbasic/configs
+[2026-12-20T07:56:00.850Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 403, got 200
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 2/4 passed (50%)
+  2 test(s) failed
+[2026-12-20T07:56:01.357Z] [WARN] Some tests failed

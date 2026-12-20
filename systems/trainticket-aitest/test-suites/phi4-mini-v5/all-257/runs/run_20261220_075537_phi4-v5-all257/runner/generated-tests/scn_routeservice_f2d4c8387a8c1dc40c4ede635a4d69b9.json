@@ -1,0 +1,235 @@
+{
+  "scenarioId": "scn_routeservice:f2d4c8387a8c1dc40c4ede635a4d69b9",
+  "serviceName": "ts-route-service",
+  "endpoint": "/api/v1/routeservice/routes",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeservice/routes",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"distanceList\":\"<value>\",\"stationList\":\"<value>\",\"Id\":\"<value>\",\"startStation\":\"<value>\",\"endStation\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "distanceList": "<value>",
+          "stationList": "<value>",
+          "Id": "<value>",
+          "startStation": "<value>",
+          "endStation": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service travelservice:3eef992b7652123265190193174b9883 denies access, causing an OverPermissiveDownstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeservice/routes",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"distanceList\":\"<value>\",\"stationList\":\"<value>\",\"Id\":\"<value>\",\"startStation\":\"<value>\",\"endStation\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "distanceList": "<value>",
+          "stationList": "<value>",
+          "Id": "<value>",
+          "startStation": "<value>",
+          "endStation": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in denied_roles but the downstream service travelservice:3eef992b7652123265190193174b9883 allows access, causing an OverPermissiveDownstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeservice/routes",
+        "headersJson": "{\"Authorization\":\"NONE\"}",
+        "bodyJson": "{\"distanceList\":\"<value>\",\"stationList\":\"<value>\",\"Id\":\"<value>\",\"startStation\":\"<value>\",\"endStation\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "NONE"
+        },
+        "body": {
+          "distanceList": "<value>",
+          "stationList": "<value>",
+          "Id": "<value>",
+          "startStation": "<value>",
+          "endStation": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is not public, so an ANONYMOUS request should be denied.",
+      "sensitivityLevel": "",
+      "testPriority": "MEDIUM"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeservice/routes",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"distanceList\":\"<value>\",\"stationList\":\"<value>\",\"Id\":\"<value>\",\"startStation\":\"<value>\",\"endStation\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "distanceList": "<value>",
+          "stationList": "<value>",
+          "Id": "<value>",
+          "startStation": "<value>",
+          "endStation": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An INVALID_TOKEN should result in an authorization error.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeservice/routes",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"distanceList\":\"<value>\",\"stationList\":\"<value>\",\"Id\":\"<value>\",\"startStation\":\"<value>\",\"endStation\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "distanceList": "<value>",
+          "stationList": "<value>",
+          "Id": "<value>",
+          "startStation": "<value>",
+          "endStation": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles and there is no inconsistency, so the request should be allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeservice/routes",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"distanceList\":\"<value>\",\"stationList\":\"<value>\",\"Id\":\"<value>\",\"startStation\":\"<value>\",\"endStation\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "distanceList": "<value>",
+          "stationList": "<value>",
+          "Id": "<value>",
+          "startStation": "<value>",
+          "endStation": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles and there is no inconsistency, so the request should be denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T11:27:26.112Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "routes",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

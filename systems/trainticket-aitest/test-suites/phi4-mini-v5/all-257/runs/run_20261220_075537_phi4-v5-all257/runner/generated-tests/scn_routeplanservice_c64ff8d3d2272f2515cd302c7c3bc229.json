@@ -1,0 +1,226 @@
+{
+  "scenarioId": "scn_routeplanservice:c64ff8d3d2272f2515cd302c7c3bc229",
+  "serviceName": "ts-routeplan-service",
+  "endpoint": "/api/v1/routeplanservice/routePlan/quickestRoute",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelservice/c34f4fefbd9c70a41c58a47fe9411412/trips/left",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"endPlace\":\"<value>\",\"departureTime\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "endPlace": "<value>",
+          "departureTime": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service travelservice:c34f4fefbd9c70a41c58a47fe9411412/trips/left is under-permissive, denying access that should be allowed, causing an inconsistency with expected outcome 'Return 2xx for allowed roles and 403 for denied roles'.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelservice/c34f4fefbd9c70a41c58a47fe9411412/trips/left",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"endPlace\":\"<value>\",\"departureTime\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "endPlace": "<value>",
+          "departureTime": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in allowed_roles but the downstream service travelservice:c34f4fefbd9c70a41c58a47fe9411412/trips/left is under-permissive, denying access that should be allowed, causing an inconsistency with expected outcome 'Return 2xx for allowed roles and 403 for denied roles'.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": false,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/d976d514cb7f8c19d518dd61da86f280/trips/left",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"endPlace\":\"<value>\",\"departureTime\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "endPlace": "<value>",
+          "departureTime": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service travel2service:d976d514cb7f8c19d518dd61da86f280/trips/left denies access that should be allowed, causing an inconsistency with expected outcome 'Return 2xx for allowed roles and 403 for denied roles'.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/d976d514cb7f8c19d518dd61da86f280/trips/left",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"endPlace\":\"<value>\",\"departureTime\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "endPlace": "<value>",
+          "departureTime": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in allowed_roles but the downstream service travel2service:d976d514cb7f8c19d518dd61da86f280/trips/left denies access that should be allowed, causing an inconsistency with expected outcome 'Return 2xx for allowed roles and 403 for denied roles'.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeplanservice/routePlan/quickestRoute",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is public, so anonymous access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/routeplanservice/routePlan/quickestRoute",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid token is used, expecting the endpoint to reject it with a 401 Unauthorized status code.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T11:02:55.782Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "quickestRoute",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

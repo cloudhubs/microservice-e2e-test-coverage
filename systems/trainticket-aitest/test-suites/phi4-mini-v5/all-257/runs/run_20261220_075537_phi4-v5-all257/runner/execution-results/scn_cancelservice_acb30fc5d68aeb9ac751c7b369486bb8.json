@@ -1,0 +1,386 @@
+{
+  "scenarioId": "scn_cancelservice:acb30fc5d68aeb9ac751c7b369486bb8",
+  "serviceName": "ts-cancel-service",
+  "endpoint": "/api/v1/cancelservice/cancel/refound/{orderId}",
+  "method": "GET",
+  "executedAt": "2026-12-20T07:57:23.000Z",
+  "baseUrl": "http://localhost:8888",
+  "totalTestCases": 6,
+  "passed": 0,
+  "failed": 6,
+  "testCaseResults": [
+    {
+      "role": "ROLE_ADMIN",
+      "passed": false,
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "actual": {
+        "statusCode": 0,
+        "headers": {},
+        "body": {
+          "error": "Request with GET/HEAD method cannot have body."
+        },
+        "responseTimeMs": 0.3670109999999909,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": "Request with GET/HEAD method cannot have body.",
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 500,
+          "actualStatus": 0,
+          "statusInRange": false,
+          "bodyContainsMatch": false,
+          "bodyNotContainsMatch": false
+        }
+      },
+      "mismatchDetails": "Request failed: Request with GET/HEAD method cannot have body."
+    },
+    {
+      "role": "ROLE_USER",
+      "passed": false,
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "actual": {
+        "statusCode": 0,
+        "headers": {},
+        "body": {
+          "error": "Request with GET/HEAD method cannot have body."
+        },
+        "responseTimeMs": 0.416876000000002,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": "Request with GET/HEAD method cannot have body.",
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 500,
+          "actualStatus": 0,
+          "statusInRange": false,
+          "bodyContainsMatch": false,
+          "bodyNotContainsMatch": false
+        }
+      },
+      "mismatchDetails": "Request failed: Request with GET/HEAD method cannot have body."
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "passed": false,
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 0,
+        "headers": {},
+        "body": {
+          "error": "Request with GET/HEAD method cannot have body."
+        },
+        "responseTimeMs": 0.33833800000002157,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": "Request with GET/HEAD method cannot have body.",
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 403,
+          "actualStatus": 0,
+          "statusInRange": false,
+          "bodyContainsMatch": false,
+          "bodyNotContainsMatch": false
+        }
+      },
+      "mismatchDetails": "Request failed: Request with GET/HEAD method cannot have body."
+    },
+    {
+      "role": "ROLE_USER",
+      "passed": false,
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 0,
+        "headers": {},
+        "body": {
+          "error": "Request with GET/HEAD method cannot have body."
+        },
+        "responseTimeMs": 0.29823799999996936,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": "Request with GET/HEAD method cannot have body.",
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 403,
+          "actualStatus": 0,
+          "statusInRange": false,
+          "bodyContainsMatch": false,
+          "bodyNotContainsMatch": false
+        }
+      },
+      "mismatchDetails": "Request failed: Request with GET/HEAD method cannot have body."
+    },
+    {
+      "role": "ANONYMOUS",
+      "passed": false,
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401,
+          403
+        ]
+      },
+      "actual": {
+        "statusCode": 0,
+        "headers": {},
+        "body": {
+          "error": "Request with GET/HEAD method cannot have body."
+        },
+        "responseTimeMs": 0.15512300000000323,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": "Request with GET/HEAD method cannot have body.",
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 401,
+          "actualStatus": 0,
+          "statusInRange": false,
+          "bodyContainsMatch": false,
+          "bodyNotContainsMatch": false
+        }
+      },
+      "mismatchDetails": "Request failed: Request with GET/HEAD method cannot have body."
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "passed": false,
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "actual": {
+        "statusCode": 0,
+        "headers": {},
+        "body": {
+          "error": "Request with GET/HEAD method cannot have body."
+        },
+        "responseTimeMs": 0.24882400000001326,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": "Request with GET/HEAD method cannot have body.",
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 401,
+          "actualStatus": 0,
+          "statusInRange": false,
+          "bodyContainsMatch": false,
+          "bodyNotContainsMatch": false
+        }
+      },
+      "mismatchDetails": "Request failed: Request with GET/HEAD method cannot have body."
+    }
+  ],
+  "summary": {
+    "overallPassed": false,
+    "failureReasons": [
+      "ROLE_ADMIN: Request failed: Request with GET/HEAD method cannot have body.",
+      "ROLE_USER: Request failed: Request with GET/HEAD method cannot have body.",
+      "ROLE_ADMIN: Request failed: Request with GET/HEAD method cannot have body.",
+      "ROLE_USER: Request failed: Request with GET/HEAD method cannot have body.",
+      "ANONYMOUS: Request failed: Request with GET/HEAD method cannot have body.",
+      "INVALID_TOKEN: Request failed: Request with GET/HEAD method cannot have body."
+    ],
+    "executionTimeMs": 381
+  }
+}

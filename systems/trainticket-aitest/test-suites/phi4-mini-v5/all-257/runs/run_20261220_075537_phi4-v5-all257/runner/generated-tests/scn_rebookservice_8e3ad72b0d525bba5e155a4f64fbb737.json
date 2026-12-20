@@ -1,0 +1,167 @@
+{
+  "scenarioId": "scn_rebookservice:8e3ad72b0d525bba5e155a4f64fbb737",
+  "serviceName": "ts-rebook-service",
+  "endpoint": "/api/v1/rebookservice/rebook/difference",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook/difference",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"seatType\":1,\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "seatType": 1,
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook/difference",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"seatType\":1,\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "seatType": 1,
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook/difference",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"seatType\":1,\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "seatType": 1,
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access is not allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook/difference",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"seatType\":1,\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "seatType": 1,
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should receive a 401 status due to an invalid token.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T10:41:39.428Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "difference",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

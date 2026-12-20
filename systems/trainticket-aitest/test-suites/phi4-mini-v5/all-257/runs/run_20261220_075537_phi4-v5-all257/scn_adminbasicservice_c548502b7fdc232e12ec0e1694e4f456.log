@@ -1,0 +1,12 @@
+[2026-12-20T07:56:13.258Z] [INFO] Executing tests for: /api/v1/adminbasicservice/adminbasic/contacts
+[2026-12-20T07:56:13.258Z] [INFO] Base URL: http://localhost:8888
+  ✓ PASS ROLE_ADMIN (400)
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS INVALID_TOKEN (403)
+  ✗ FAIL ROLE_ADMIN expected 200, got 400
+  ✓ PASS ROLE_USER (403)
+
+  Summary: 4/6 passed (67%)
+  2 test(s) failed
+[2026-12-20T07:56:13.718Z] [WARN] Some tests failed

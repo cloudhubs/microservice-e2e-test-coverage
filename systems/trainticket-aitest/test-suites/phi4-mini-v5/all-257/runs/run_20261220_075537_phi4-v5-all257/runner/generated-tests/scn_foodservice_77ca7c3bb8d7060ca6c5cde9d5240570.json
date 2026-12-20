@@ -1,0 +1,328 @@
+{
+  "scenarioId": "scn_foodservice:77ca7c3bb8d7060ca6c5cde9d5240570",
+  "serviceName": "ts-food-service",
+  "endpoint": "/api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}",
+  "method": "GET",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/foodservice/foods/2023-04-01/Shanghai/Beijing/123",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "date",
+            "value": "2023-04-01",
+            "type": "String"
+          },
+          {
+            "name": "startStation",
+            "value": "Shanghai",
+            "type": "String"
+          },
+          {
+            "name": "endStation",
+            "value": "Beijing",
+            "type": "String"
+          },
+          {
+            "name": "tripId",
+            "value": "123",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service 'trainfoodservice' is under-permissive, causing an error response (status code 500 or above).",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/foodservice/foods/2023-04-01/Shanghai/Beijing/123",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "date",
+            "value": "2023-04-01",
+            "type": "String"
+          },
+          {
+            "name": "startStation",
+            "value": "Shanghai",
+            "type": "String"
+          },
+          {
+            "name": "endStation",
+            "value": "Beijing",
+            "type": "String"
+          },
+          {
+            "name": "tripId",
+            "value": "123",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in allowed_roles but the downstream service 'trainfoodservice' is under-permissive, causing an error response (status code 500 or above).",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/foodservice/foods/2023-04-01/Shanghai/Beijing/123",
+        "headersJson": "{\"Authorization\":\"NONE\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "NONE",
+        "pathParams": [
+          {
+            "name": "date",
+            "value": "2023-04-01",
+            "type": "String"
+          },
+          {
+            "name": "startStation",
+            "value": "Shanghai",
+            "type": "String"
+          },
+          {
+            "name": "endStation",
+            "value": "Beijing",
+            "type": "String"
+          },
+          {
+            "name": "tripId",
+            "value": "123",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "NONE"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is public, so anonymous access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "MEDIUM"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/foodservice/foods/2023-04-01/Shanghai/Beijing/123",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [
+          {
+            "name": "date",
+            "value": "2023-04-01",
+            "type": "String"
+          },
+          {
+            "name": "startStation",
+            "value": "Shanghai",
+            "type": "String"
+          },
+          {
+            "name": "endStation",
+            "value": "Beijing",
+            "type": "String"
+          },
+          {
+            "name": "tripId",
+            "value": "123",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid token is used, expecting the endpoint to reject it with a 401 Unauthorized status code.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/foodservice/foods/2023-04-01/Shanghai/Beijing/123",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "date",
+            "value": "2023-04-01",
+            "type": "String"
+          },
+          {
+            "name": "startStation",
+            "value": "Shanghai",
+            "type": "String"
+          },
+          {
+            "name": "endStation",
+            "value": "Beijing",
+            "type": "String"
+          },
+          {
+            "name": "tripId",
+            "value": "123",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles and there is no inconsistency, expecting a successful response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/foodservice/foods/2023-04-01/Shanghai/Beijing/123",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "date",
+            "value": "2023-04-01",
+            "type": "String"
+          },
+          {
+            "name": "startStation",
+            "value": "Shanghai",
+            "type": "String"
+          },
+          {
+            "name": "endStation",
+            "value": "Beijing",
+            "type": "String"
+          },
+          {
+            "name": "tripId",
+            "value": "123",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles and there is no inconsistency, expecting a successful response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T06:46:46.538Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "{tripId}",
+    "isIdempotent": true,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

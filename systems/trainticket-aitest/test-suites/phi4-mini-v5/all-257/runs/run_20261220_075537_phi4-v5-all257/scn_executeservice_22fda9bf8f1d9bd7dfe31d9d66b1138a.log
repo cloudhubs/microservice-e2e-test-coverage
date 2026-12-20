@@ -1,0 +1,12 @@
+[2026-12-20T07:58:32.057Z] [INFO] Executing tests for: /api/v1/executeservice/execute/execute/{orderId}
+[2026-12-20T07:58:32.058Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 403, got 0
+  ✗ FAIL ROLE_USER expected 500, got 0
+  ✗ FAIL ANONYMOUS expected 403, got 0
+  ✗ FAIL INVALID_TOKEN expected 401, got 0
+  ✗ FAIL ROLE_ADMIN expected 200, got 0
+  ✗ FAIL ROLE_USER expected 403, got 0
+
+  Summary: 0/6 passed (0%)
+  6 test(s) failed
+[2026-12-20T07:58:32.436Z] [WARN] Some tests failed

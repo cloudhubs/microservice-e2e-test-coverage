@@ -1,0 +1,12 @@
+[2026-12-20T08:00:28.786Z] [INFO] Executing tests for: /api/v1/preserveservice/preserve
+[2026-12-20T08:00:28.787Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 500, got 200
+  ✗ FAIL ROLE_USER expected 500, got 200
+  ✗ FAIL ROLE_ADMIN expected 403, got 200
+  ✗ FAIL ROLE_USER expected 403, got 200
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 1/6 passed (17%)
+  5 test(s) failed
+[2026-12-20T08:00:29.590Z] [WARN] Some tests failed

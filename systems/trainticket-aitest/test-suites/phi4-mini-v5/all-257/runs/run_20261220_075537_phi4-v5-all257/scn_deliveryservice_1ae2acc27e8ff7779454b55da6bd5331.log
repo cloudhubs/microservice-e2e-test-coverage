@@ -1,0 +1,14 @@
+[2026-12-20T07:58:14.544Z] [INFO] Executing tests for: /api/v1/inside_pay_service/inside_payment
+[2026-12-20T07:58:14.544Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 500, got 200
+  ✗ FAIL ROLE_USER expected 500, got 200
+  ✗ FAIL ROLE_ADMIN expected 403, got 200
+  ✗ FAIL ROLE_USER expected 403, got 200
+  ✓ PASS ANONYMOUS (403)
+  ✓ PASS INVALID_TOKEN (403)
+  ✓ PASS ROLE_ADMIN (200)
+  ✓ PASS ROLE_USER (200)
+
+  Summary: 4/8 passed (50%)
+  4 test(s) failed
+[2026-12-20T07:58:15.631Z] [WARN] Some tests failed

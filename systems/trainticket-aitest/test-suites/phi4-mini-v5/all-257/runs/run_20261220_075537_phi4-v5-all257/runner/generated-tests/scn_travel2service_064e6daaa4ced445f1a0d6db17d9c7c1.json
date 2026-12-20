@@ -1,0 +1,179 @@
+{
+  "scenarioId": "scn_travel2service:064e6daaa4ced445f1a0d6db17d9c7c1",
+  "serviceName": "ts-travel2-service",
+  "endpoint": "/api/v1/travel2service/trips",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"trainTypeName\":\"Express\",\"terminalStationName\":\"Shanghai Hongqiao\",\"tripId\":\"abc123\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai Hongqiao Station\",\"routeId\":\"R1\",\"endTime\":\"2023-04-01T12:00:00Z\",\"loginId\":\"admin123\",\"stationsName\":\"Shanghai Hongqiao, Nanjing, Hangzhou\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "trainTypeName": "Express",
+          "terminalStationName": "Shanghai Hongqiao",
+          "tripId": "abc123",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai Hongqiao Station",
+          "routeId": "R1",
+          "endTime": "2023-04-01T12:00:00Z",
+          "loginId": "admin123",
+          "stationsName": "Shanghai Hongqiao, Nanjing, Hangzhou"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles, and the endpoint is not public, so an auth token is required and expected to succeed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"trainTypeName\":\"Local\",\"terminalStationName\":\"Beijing West Railway Station\",\"tripId\":\"def456\",\"startTime\":\"2023-04-01T09:00:00Z\",\"startStationName\":\"Beijing West Railway Station\",\"routeId\":\"R2\",\"endTime\":\"2023-04-01T13:00:00Z\",\"loginId\":\"user456\",\"stationsName\":\"Beijing West Railway Station, Tianjin, Shenyang\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "trainTypeName": "Local",
+          "terminalStationName": "Beijing West Railway Station",
+          "tripId": "def456",
+          "startTime": "2023-04-01T09:00:00Z",
+          "startStationName": "Beijing West Railway Station",
+          "routeId": "R2",
+          "endTime": "2023-04-01T13:00:00Z",
+          "loginId": "user456",
+          "stationsName": "Beijing West Railway Station, Tianjin, Shenyang"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles, so the request should be rejected with a 403 status code.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"trainTypeName\":\"Night Train\",\"terminalStationName\":\"Xi'an North Railway Station\",\"tripId\":\"ghi789\",\"startTime\":\"2023-04-01T10:00:00Z\",\"startStationName\":\"Xi'an North Railway Station\",\"routeId\":\"R3\",\"endTime\":\"2023-04-01T14:00:00Z\",\"loginId\":\"anonymous\",\"stationsName\":\"Xi'an North Railway Station, Lanzhou, Chengdu\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "trainTypeName": "Night Train",
+          "terminalStationName": "Xi'an North Railway Station",
+          "tripId": "ghi789",
+          "startTime": "2023-04-01T10:00:00Z",
+          "startStationName": "Xi'an North Railway Station",
+          "routeId": "R3",
+          "endTime": "2023-04-01T14:00:00Z",
+          "loginId": "anonymous",
+          "stationsName": "Xi'an North Railway Station, Lanzhou, Chengdu"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is not public, so an unauthenticated request should be rejected with a 403 status code.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"trainTypeName\":\"Bullet Train\",\"terminalStationName\":\"Beijing South Railway Station\",\"tripId\":\"jkl012\",\"startTime\":\"2023-04-01T11:00:00Z\",\"startStationName\":\"Beijing South Railway Station\",\"routeId\":\"R4\",\"endTime\":\"2023-04-01T15:00:00Z\",\"loginId\":\"invalid\",\"stationsName\":\"Beijing South Railway Station, Guangzhou, Shenzhen\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "trainTypeName": "Bullet Train",
+          "terminalStationName": "Beijing South Railway Station",
+          "tripId": "jkl012",
+          "startTime": "2023-04-01T11:00:00Z",
+          "startStationName": "Beijing South Railway Station",
+          "routeId": "R4",
+          "endTime": "2023-04-01T15:00:00Z",
+          "loginId": "invalid",
+          "stationsName": "Beijing South Railway Station, Guangzhou, Shenzhen"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid auth token should result in a 401 status code, with possible additional 400, 403, 500, 502, 503 responses as per the error descriptions.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T19:50:49.523Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "trips",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

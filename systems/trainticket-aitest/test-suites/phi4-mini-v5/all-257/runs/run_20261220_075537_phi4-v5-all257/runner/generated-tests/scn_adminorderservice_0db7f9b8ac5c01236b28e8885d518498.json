@@ -1,0 +1,268 @@
+{
+  "scenarioId": "scn_adminorderservice:0db7f9b8ac5c01236b28e8885d518498",
+  "serviceName": "ts-adminorder-service",
+  "endpoint": "/api/v1/adminorderservice/adminorder",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/adminorderservice/adminorder",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service 'ts-order-service' denies access, causing an under-permissive inconsistency. This should result in a 500 or related error response as per the expected outcome for under-permissive downstream behavior.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/adminorderservice/adminorder",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in denied_roles but the downstream service 'ts-order-service' correctly denies access, which is consistent with the expected outcome for under-permissive downstream behavior. However, since the inconsistency is under-permissive, this should result in a 500 or related error response as per the expected outcome for under-permissive downstream behavior.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/adminorderservice/adminorder",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles and there is no inconsistency with downstream services. This should result in a 2xx response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/adminorderservice/adminorder",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles and there is no inconsistency with downstream services. This should result in a 403 response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/adminorderservice/adminorder",
+        "headersJson": "{}",
+        "bodyJson": "{}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {},
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is not public, so an anonymous request should result in a 403 response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/adminorderservice/adminorder",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid token should result in a 401 Unauthorized response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T01:04:22.019Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "adminorder",
+    "isIdempotent": false,
+    "sensitivityType": "INTERNAL",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

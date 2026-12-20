@@ -1,0 +1,12 @@
+[2026-12-20T08:03:46.884Z] [INFO] Executing tests for: /api/v1/adminuserservice/users
+[2026-12-20T08:03:46.884Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 500, got 400
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ROLE_ADMIN expected 200, got 400
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 3/6 passed (50%)
+  3 test(s) failed
+[2026-12-20T08:03:47.301Z] [WARN] Some tests failed

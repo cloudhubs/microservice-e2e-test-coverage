@@ -1,0 +1,24 @@
+cases in the team's file: 1159 | found in this run: 744 | same status: 744 | different: 0 | not found: 415
+runner's own check in this run: 511 pass, 233 fail | team file: 648 not passed
+our cases that are not in the team's file: 0
+  NOT FOUND adminbasicservice_1f764a93 ANONYMOUS
+  NOT FOUND adminbasicservice_1f764a93 INVALID_TOKEN
+  NOT FOUND adminbasicservice_1f764a93 ROLE_ADMIN
+  NOT FOUND adminbasicservice_1f764a93 ROLE_ADMIN#2
+  NOT FOUND adminbasicservice_1f764a93 ROLE_USER
+  NOT FOUND adminbasicservice_1f764a93 ROLE_USER#2
+  NOT FOUND adminbasicservice_2f9ff9c5 ANONYMOUS
+  NOT FOUND adminbasicservice_2f9ff9c5 INVALID_TOKEN
+  NOT FOUND adminbasicservice_2f9ff9c5 ROLE_ADMIN
+  NOT FOUND adminbasicservice_2f9ff9c5 ROLE_ADMIN#2
+  NOT FOUND adminbasicservice_2f9ff9c5 ROLE_USER
+  NOT FOUND adminbasicservice_2f9ff9c5 ROLE_USER#2
+  NOT FOUND adminbasicservice_5a54a6f7 ANONYMOUS
+  NOT FOUND adminbasicservice_5a54a6f7 ANONYMOUS#2
+  NOT FOUND adminbasicservice_5a54a6f7 INVALID_TOKEN
+  NOT FOUND adminbasicservice_5a54a6f7 ROLE_ADMIN
+  NOT FOUND adminbasicservice_5a54a6f7 ROLE_ADMIN#2
+  NOT FOUND adminbasicservice_5a54a6f7 ROLE_USER
+  NOT FOUND adminbasicservice_5a54a6f7 ROLE_USER#2
+  NOT FOUND adminbasicservice_e3fbb7f4 ANONYMOUS
+of the team's 648 not-passed cases, we got the same status in 233

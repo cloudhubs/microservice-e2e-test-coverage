@@ -1,0 +1,207 @@
+{
+  "scenarioId": "scn_orderservice:b846949a108b0a333793d69932570d74",
+  "serviceName": "ts-order-service",
+  "endpoint": "/api/v1/orderservice/order",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/orderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/orderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/orderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS should not be allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/orderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"<value>\",\"status\":\"<value>\",\"price\":\"<value>\",\"trainNumber\":\"<value>\",\"contactsName\":\"<value>\",\"from\":\"<value>\",\"seatNumber\":\"<value>\",\"id\":\"<value>\",\"coachNumber\":\"<value>\",\"travelDate\":\"<value>\",\"boughtDate\":\"<value>\",\"to\":\"<value>\",\"seatClass\":\"<value>\",\"travelTime\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "<value>",
+          "status": "<value>",
+          "price": "<value>",
+          "trainNumber": "<value>",
+          "contactsName": "<value>",
+          "from": "<value>",
+          "seatNumber": "<value>",
+          "id": "<value>",
+          "coachNumber": "<value>",
+          "travelDate": "<value>",
+          "boughtDate": "<value>",
+          "to": "<value>",
+          "seatClass": "<value>",
+          "travelTime": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should result in an invalid token error.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-18T22:53:47.986Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "order",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

@@ -1,0 +1,12 @@
+[2026-12-20T08:03:37.160Z] [INFO] Executing tests for: /api/v1/userservice/users/register
+[2026-12-20T08:03:37.161Z] [INFO] Base URL: http://localhost:8888
+  ✓ PASS ROLE_ADMIN (400)
+  ✓ PASS ROLE_USER (400)
+  ✓ PASS ANONYMOUS (400)
+  ✓ PASS INVALID_TOKEN (403)
+  ✗ FAIL ROLE_ADMIN expected 200, got 400
+  ✗ FAIL ROLE_USER expected 200, got 400
+
+  Summary: 4/6 passed (67%)
+  2 test(s) failed
+[2026-12-20T08:03:37.623Z] [WARN] Some tests failed

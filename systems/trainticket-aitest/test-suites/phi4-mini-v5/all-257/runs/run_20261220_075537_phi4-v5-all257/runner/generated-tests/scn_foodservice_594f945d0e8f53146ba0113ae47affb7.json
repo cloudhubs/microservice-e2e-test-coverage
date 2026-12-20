@@ -1,0 +1,172 @@
+{
+  "scenarioId": "scn_foodservice:594f945d0e8f53146ba0113ae47affb7",
+  "serviceName": "ts-food-service",
+  "endpoint": "/api/v1/foodservice/orders",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"stationName\":\"Central Station\",\"storeName\":\"Food Haven\",\"foodType\":1,\"price\":9.99,\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"foodName\":\"Pasta Bolognese\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "stationName": "Central Station",
+          "storeName": "Food Haven",
+          "foodType": 1,
+          "price": 9.99,
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "foodName": "Pasta Bolognese"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"stationName\":\"Central Station\",\"storeName\":\"Food Haven\",\"foodType\":1,\"price\":9.99,\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"foodName\":\"Pasta Bolognese\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "stationName": "Central Station",
+          "storeName": "Food Haven",
+          "foodType": 1,
+          "price": 9.99,
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "foodName": "Pasta Bolognese"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"NONE\"}",
+        "bodyJson": "{\"stationName\":\"Central Station\",\"storeName\":\"Food Haven\",\"foodType\":1,\"price\":9.99,\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"foodName\":\"Pasta Bolognese\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "NONE"
+        },
+        "body": {
+          "stationName": "Central Station",
+          "storeName": "Food Haven",
+          "foodType": 1,
+          "price": 9.99,
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "foodName": "Pasta Bolognese"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access is not allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/foodservice/orders",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"stationName\":\"Central Station\",\"storeName\":\"Food Haven\",\"foodType\":1,\"price\":9.99,\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"foodName\":\"Pasta Bolognese\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "stationName": "Central Station",
+          "storeName": "Food Haven",
+          "foodType": 1,
+          "price": 9.99,
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "foodName": "Pasta Bolognese"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should result in an authentication error.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T06:36:51.395Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "orders",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "scenarioId": "scn_adminbasicservice:8cf484e25d7468361a20211ab29122d0",
+  "serviceName": "ts-adminbasic-service",
+  "endpoint": "/api/v1/adminbasicservice/adminbasic/prices",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/priceservice/prices",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"routeId\":\"route-123\",\"trainType\":\"express\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"firstClassPriceRate\":1.5,\"basicPriceRate\":2.0}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "routeId": "route-123",
+          "trainType": "express",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "firstClassPriceRate": 1.5,
+          "basicPriceRate": 2
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service 'priceservice' denies access, causing an under-permissive downstream inconsistency. Expected 500 or error response due to the inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/priceservice/prices",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"routeId\":\"route-123\",\"trainType\":\"express\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"firstClassPriceRate\":1.5,\"basicPriceRate\":2.0}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "routeId": "route-123",
+          "trainType": "express",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "firstClassPriceRate": 1.5,
+          "basicPriceRate": 2
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in denied_roles but the downstream service 'priceservice' should deny access, causing an under-permissive downstream inconsistency. Expected 403 as the downstream service correctly denies access.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/priceservice/prices",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"routeId\":\"route-123\",\"trainType\":\"express\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"firstClassPriceRate\":1.5,\"basicPriceRate\":2.0}",
+        "authPlaceholder": "NONE",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "routeId": "route-123",
+          "trainType": "express",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "firstClassPriceRate": 1.5,
+          "basicPriceRate": 2
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is not public, so an unauthenticated request should receive a 401 or 403.",
+      "sensitivityLevel": "",
+      "testPriority": "MEDIUM"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/priceservice/prices",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"routeId\":\"route-123\",\"trainType\":\"express\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"firstClassPriceRate\":1.5,\"basicPriceRate\":2.0}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "routeId": "route-123",
+          "trainType": "express",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "firstClassPriceRate": 1.5,
+          "basicPriceRate": 2
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid token should result in a 401 Unauthorized response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/priceservice/prices",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"routeId\":\"route-123\",\"trainType\":\"express\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"firstClassPriceRate\":1.5,\"basicPriceRate\":2.0}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "routeId": "route-123",
+          "trainType": "express",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "firstClassPriceRate": 1.5,
+          "basicPriceRate": 2
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles and should be able to access the endpoint without any inconsistencies.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/priceservice/prices",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"routeId\":\"route-123\",\"trainType\":\"express\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"firstClassPriceRate\":1.5,\"basicPriceRate\":2.0}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "routeId": "route-123",
+          "trainType": "express",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "firstClassPriceRate": 1.5,
+          "basicPriceRate": 2
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles and should not be able to access the endpoint without any inconsistencies.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T00:26:58.485Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "prices",
+    "isIdempotent": false,
+    "sensitivityType": "INTERNAL",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

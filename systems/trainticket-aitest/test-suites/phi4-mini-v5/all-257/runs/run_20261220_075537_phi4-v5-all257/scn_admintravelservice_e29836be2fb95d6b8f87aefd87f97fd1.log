@@ -1,0 +1,11 @@
+[2026-12-20T07:56:51.853Z] [INFO] Executing tests for: /api/v1/admintravelservice/admintravel
+[2026-12-20T07:56:51.853Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 500, got 200
+  ✗ FAIL ROLE_ADMIN expected 403, got 200
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 2/5 passed (40%)
+  3 test(s) failed
+[2026-12-20T07:56:52.263Z] [WARN] Some tests failed

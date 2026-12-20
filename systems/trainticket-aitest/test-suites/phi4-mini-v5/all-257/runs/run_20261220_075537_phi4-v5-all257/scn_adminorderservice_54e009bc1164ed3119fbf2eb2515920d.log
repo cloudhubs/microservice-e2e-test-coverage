@@ -1,0 +1,10 @@
+[2026-12-20T07:56:27.585Z] [INFO] Executing tests for: /api/v1/adminorderservice/adminorder/{orderId}/{trainNumber}
+[2026-12-20T07:56:27.585Z] [INFO] Base URL: http://localhost:8888
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ROLE_ADMIN expected 200, got 403
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 2/4 passed (50%)
+  2 test(s) failed
+[2026-12-20T07:56:28.204Z] [WARN] Some tests failed

@@ -1,0 +1,191 @@
+{
+  "scenarioId": "scn_notifyservice:cb89a551ed32f5c43027d5ca8e4ce733",
+  "serviceName": "ts-notify-service",
+  "endpoint": "/api/v1/notifyservice/notification/order_changed_success",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_changed_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"startPlace\":\"Shenzhen\",\"price\":\"100\",\"username\":\"admin\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"email\":\"admin@example.com\",\"startTime\":\"2023-01-01T00:00:00Z\",\"orderNumber\":\"12345\",\"endPlace\":\"Beijing\",\"seatNumber\":\"12A\",\"seatClass\":\"Economy\",\"sendStatus\":\"Sent\",\"date\":\"2023-01-01T12:00:00Z\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "startPlace": "Shenzhen",
+          "price": "100",
+          "username": "admin",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "email": "admin@example.com",
+          "startTime": "2023-01-01T00:00:00Z",
+          "orderNumber": "12345",
+          "endPlace": "Beijing",
+          "seatNumber": "12A",
+          "seatClass": "Economy",
+          "sendStatus": "Sent",
+          "date": "2023-01-01T12:00:00Z"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles and the endpoint is public, so the request should be allowed with a 2xx status code.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_changed_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"startPlace\":\"Shenzhen\",\"price\":\"100\",\"username\":\"user\",\"id\":\"550e8400-e29b-41d4-a716-446655440001\",\"email\":\"user@example.com\",\"startTime\":\"2023-01-01T00:00:00Z\",\"orderNumber\":\"12345\",\"endPlace\":\"Beijing\",\"seatNumber\":\"12A\",\"seatClass\":\"Economy\",\"sendStatus\":\"Sent\",\"date\":\"2023-01-01T12:00:00Z\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "startPlace": "Shenzhen",
+          "price": "100",
+          "username": "user",
+          "id": "550e8400-e29b-41d4-a716-446655440001",
+          "email": "user@example.com",
+          "startTime": "2023-01-01T00:00:00Z",
+          "orderNumber": "12345",
+          "endPlace": "Beijing",
+          "seatNumber": "12A",
+          "seatClass": "Economy",
+          "sendStatus": "Sent",
+          "date": "2023-01-01T12:00:00Z"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles and the endpoint is public, so the request should be allowed with a 2xx status code.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_changed_success",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"Shenzhen\",\"price\":\"100\",\"username\":\"anonymous\",\"id\":\"550e8400-e29b-41d4-a716-446655440002\",\"email\":\"anonymous@example.com\",\"startTime\":\"2023-01-01T00:00:00Z\",\"orderNumber\":\"12345\",\"endPlace\":\"Beijing\",\"seatNumber\":\"12A\",\"seatClass\":\"Economy\",\"sendStatus\":\"Sent\",\"date\":\"2023-01-01T12:00:00Z\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "Shenzhen",
+          "price": "100",
+          "username": "anonymous",
+          "id": "550e8400-e29b-41d4-a716-446655440002",
+          "email": "anonymous@example.com",
+          "startTime": "2023-01-01T00:00:00Z",
+          "orderNumber": "12345",
+          "endPlace": "Beijing",
+          "seatNumber": "12A",
+          "seatClass": "Economy",
+          "sendStatus": "Sent",
+          "date": "2023-01-01T12:00:00Z"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is public, so the request should be allowed without an auth token.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_changed_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"startPlace\":\"Shenzhen\",\"price\":\"100\",\"username\":\"invalid\",\"id\":\"550e8400-e29b-41d4-a716-446655440003\",\"email\":\"invalid@example.com\",\"startTime\":\"2023-01-01T00:00:00Z\",\"orderNumber\":\"12345\",\"endPlace\":\"Beijing\",\"seatNumber\":\"12A\",\"seatClass\":\"Economy\",\"sendStatus\":\"Sent\",\"date\":\"2023-01-01T12:00:00Z\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "startPlace": "Shenzhen",
+          "price": "100",
+          "username": "invalid",
+          "id": "550e8400-e29b-41d4-a716-446655440003",
+          "email": "invalid@example.com",
+          "startTime": "2023-01-01T00:00:00Z",
+          "orderNumber": "12345",
+          "endPlace": "Beijing",
+          "seatNumber": "12A",
+          "seatClass": "Economy",
+          "sendStatus": "Sent",
+          "date": "2023-01-01T12:00:00Z"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid token should result in a 401 status code, with alternate acceptable codes including 400, 403, 500, 502, and 503.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T07:25:12.545Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "order_changed_success",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

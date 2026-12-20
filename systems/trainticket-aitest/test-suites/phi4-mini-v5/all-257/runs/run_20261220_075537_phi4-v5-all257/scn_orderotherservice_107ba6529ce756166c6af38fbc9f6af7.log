@@ -1,0 +1,11 @@
+[2026-12-20T07:59:24.215Z] [INFO] Executing tests for: /api/v1/orderOtherService/orderOther/admin
+[2026-12-20T07:59:24.215Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 200, got 400
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS ANONYMOUS (403)
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 3/5 passed (60%)
+  2 test(s) failed
+[2026-12-20T07:59:24.519Z] [WARN] Some tests failed

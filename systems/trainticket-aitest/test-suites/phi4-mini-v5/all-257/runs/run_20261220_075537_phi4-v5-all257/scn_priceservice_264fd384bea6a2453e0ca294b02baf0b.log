@@ -1,0 +1,11 @@
+[2026-12-20T08:00:38.526Z] [INFO] Executing tests for: /api/v1/priceservice/prices/{routeId}/{trainType}
+[2026-12-20T08:00:38.527Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 200, got 403
+  ✓ PASS ROLE_USER (200)
+  ✓ PASS ANONYMOUS (200)
+  ✗ FAIL ANONYMOUS expected 403, got 200
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 3/5 passed (60%)
+  2 test(s) failed
+[2026-12-20T08:00:38.813Z] [WARN] Some tests failed

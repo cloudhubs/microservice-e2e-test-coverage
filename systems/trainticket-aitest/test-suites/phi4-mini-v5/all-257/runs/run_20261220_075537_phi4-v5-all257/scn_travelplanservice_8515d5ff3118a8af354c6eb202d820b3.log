@@ -1,0 +1,12 @@
+[2026-12-20T08:02:35.393Z] [INFO] Executing tests for: /api/v1/travelplanservice/travelPlan/cheapest
+[2026-12-20T08:02:35.393Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 500, got 403
+  ✗ FAIL ROLE_USER expected 500, got 403
+  ✓ PASS ROLE_ADMIN (403)
+  ✓ PASS ROLE_USER (403)
+  ✗ FAIL ANONYMOUS expected 200, got 403
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 3/6 passed (50%)
+  3 test(s) failed
+[2026-12-20T08:02:35.906Z] [WARN] Some tests failed

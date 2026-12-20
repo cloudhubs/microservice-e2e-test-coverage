@@ -1,0 +1,14 @@
+[2026-12-20T07:57:18.720Z] [INFO] Executing tests for: /api/v1/cancelservice/cancel/{orderId}/{loginId}
+[2026-12-20T07:57:18.721Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 500, got 0
+  ✗ FAIL ROLE_USER expected 500, got 0
+  ✗ FAIL ROLE_ADMIN expected 403, got 0
+  ✗ FAIL ROLE_USER expected 403, got 0
+  ✗ FAIL ANONYMOUS expected 403, got 0
+  ✗ FAIL INVALID_TOKEN expected 401, got 0
+  ✗ FAIL ROLE_ADMIN expected 200, got 0
+  ✗ FAIL ROLE_USER expected 200, got 0
+
+  Summary: 0/8 passed (0%)
+  8 test(s) failed
+[2026-12-20T07:57:19.271Z] [WARN] Some tests failed

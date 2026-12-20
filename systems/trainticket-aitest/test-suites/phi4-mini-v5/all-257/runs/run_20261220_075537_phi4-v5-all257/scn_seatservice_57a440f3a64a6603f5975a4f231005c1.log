@@ -1,0 +1,13 @@
+[2026-12-20T08:01:08.804Z] [INFO] Executing tests for: /api/v1/seatservice/seats/left_tickets
+[2026-12-20T08:01:08.804Z] [INFO] Base URL: http://localhost:8888
+  ✗ FAIL ROLE_ADMIN expected 500, got 400
+  ✗ FAIL ROLE_USER expected 500, got 400
+  ✓ PASS ROLE_ADMIN (400)
+  ✓ PASS ROLE_USER (400)
+  ✗ FAIL ANONYMOUS expected 200, got 400
+  ✓ PASS ANONYMOUS (400)
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 4/7 passed (57%)
+  3 test(s) failed
+[2026-12-20T08:01:09.349Z] [WARN] Some tests failed
