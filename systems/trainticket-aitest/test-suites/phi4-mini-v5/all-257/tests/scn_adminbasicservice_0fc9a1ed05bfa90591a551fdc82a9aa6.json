@@ -1,0 +1,255 @@
+{
+  "scenarioId": "scn_adminbasicservice:0fc9a1ed05bfa90591a551fdc82a9aa6",
+  "serviceName": "ts-adminbasic-service",
+  "endpoint": "/api/v1/adminbasicservice/adminbasic/contacts",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts/admin",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream endpoint contactservice:42c7f9ca15a0465990e6b8e0babbd832 denies access, causing an OverPermissiveDownstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts/admin",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in denied_roles but the downstream endpoint contactservice:42c7f9ca15a0465990e6b8e0babbd832 allows access, causing an OverPermissiveDownstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts/admin",
+        "headersJson": "{\"Authorization\":\"NONE\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "NONE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "Endpoint is not public, so ANONYMOUS access should be denied.",
+      "sensitivityLevel": "",
+      "testPriority": "MEDIUM"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/contactservice/contacts/admin",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "Invalid token should be rejected, expecting a 401 Unauthorized response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/adminbasicservice/adminbasic/contacts",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles and there is no inconsistency, expecting a 200 OK response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/adminbasicservice/adminbasic/contacts",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"<value>\",\"documentType\":\"<value>\",\"accountId\":\"<value>\",\"phoneNumber\":\"<value>\",\"name\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "<value>",
+          "documentType": "<value>",
+          "accountId": "<value>",
+          "phoneNumber": "<value>",
+          "name": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles and there is no inconsistency, expecting a 403 Forbidden response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-18T23:26:31.455Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "contacts",
+    "isIdempotent": false,
+    "sensitivityType": "INTERNAL",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

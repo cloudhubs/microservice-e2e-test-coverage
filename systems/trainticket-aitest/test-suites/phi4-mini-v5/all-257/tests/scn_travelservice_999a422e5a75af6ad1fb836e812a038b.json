@@ -1,0 +1,179 @@
+{
+  "scenarioId": "scn_travelservice:999a422e5a75af6ad1fb836e812a038b",
+  "serviceName": "ts-travel-service",
+  "endpoint": "/api/v1/travelservice/trips",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai South Station\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Shanghai South to Nanjing West Station\",\"loginId\":\"admin123\",\"trainTypeName\":\"G Class\",\"terminalStationName\":\"Nanjing West Station\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai South Station",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Shanghai South to Nanjing West Station",
+          "loginId": "admin123",
+          "trainTypeName": "G Class",
+          "terminalStationName": "Nanjing West Station"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai South Station\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Shanghai South to Nanjing West Station\",\"loginId\":\"user456\",\"trainTypeName\":\"G Class\",\"terminalStationName\":\"Nanjing West Station\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai South Station",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Shanghai South to Nanjing West Station",
+          "loginId": "user456",
+          "trainTypeName": "G Class",
+          "terminalStationName": "Nanjing West Station"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai South Station\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Shanghai South to Nanjing West Station\",\"loginId\":\"admin123\",\"trainTypeName\":\"G Class\",\"terminalStationName\":\"Nanjing West Station\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai South Station",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Shanghai South to Nanjing West Station",
+          "loginId": "admin123",
+          "trainTypeName": "G Class",
+          "terminalStationName": "Nanjing West Station"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is true, so ANONYMOUS access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai South Station\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Shanghai South to Nanjing West Station\",\"loginId\":\"admin123\",\"trainTypeName\":\"G Class\",\"terminalStationName\":\"Nanjing West Station\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b2d1a9-9b6e-4a7b-8d7a-1a2b3c4d5e6f",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai South Station",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Shanghai South to Nanjing West Station",
+          "loginId": "admin123",
+          "trainTypeName": "G Class",
+          "terminalStationName": "Nanjing West Station"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should result in an unauthorized error.",
+      "sensitivityLevel": "MEDIUM",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T21:51:51.933Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "trips",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "scenarioId": "scn_waitorderservice:201ea2c8a3b635dbee73a6eecbca9cb3",
+  "serviceName": "ts-waitorder-service",
+  "endpoint": "/api/v1/waitorderservice/order",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"price\":\"100\",\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"f47ac10b-58cc-5e8b-bd28-9914a8e121e3\",\"seatType\":\"Economy\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"from\":\"2023-01-01\",\"to\":\"2023-01-02\",\"date\":\"2023-01-03\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "price": "100",
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "f47ac10b-58cc-5e8b-bd28-9914a8e121e3",
+          "seatType": "Economy",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "from": "2023-01-01",
+          "to": "2023-01-02",
+          "date": "2023-01-03"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"price\":\"100\",\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"f47ac10b-58cc-5e8b-bd28-9914a8e121e3\",\"seatType\":\"Economy\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"from\":\"2023-01-01\",\"to\":\"2023-01-02\",\"date\":\"2023-01-03\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "price": "100",
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "f47ac10b-58cc-5e8b-bd28-9914a8e121e3",
+          "seatType": "Economy",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "from": "2023-01-01",
+          "to": "2023-01-02",
+          "date": "2023-01-03"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"price\":\"100\",\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"f47ac10b-58cc-5e8b-bd28-9914a8e121e3\",\"seatType\":\"Economy\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"from\":\"2023-01-01\",\"to\":\"2023-01-02\",\"date\":\"2023-01-03\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "price": "100",
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "f47ac10b-58cc-5e8b-bd28-9914a8e121e3",
+          "seatType": "Economy",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "from": "2023-01-01",
+          "to": "2023-01-02",
+          "date": "2023-01-03"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access is denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/waitorderservice/order",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"price\":\"100\",\"contactsId\":\"550e8400-e29b-41d4-a716-446655440000\",\"tripId\":\"f47ac10b-58cc-5e8b-bd28-9914a8e121e3\",\"seatType\":\"Economy\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"from\":\"2023-01-01\",\"to\":\"2023-01-02\",\"date\":\"2023-01-03\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "price": "100",
+          "contactsId": "550e8400-e29b-41d4-a716-446655440000",
+          "tripId": "f47ac10b-58cc-5e8b-bd28-9914a8e121e3",
+          "seatType": "Economy",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "from": "2023-01-01",
+          "to": "2023-01-02",
+          "date": "2023-01-03"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should result in an unauthorized response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T22:13:16.330Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "order",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

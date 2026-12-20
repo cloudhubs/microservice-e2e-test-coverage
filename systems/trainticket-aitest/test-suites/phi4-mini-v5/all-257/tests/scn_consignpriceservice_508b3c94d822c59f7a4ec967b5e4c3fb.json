@@ -1,0 +1,191 @@
+{
+  "scenarioId": "scn_consignpriceservice:508b3c94d822c59f7a4ec967b5e4c3fb",
+  "serviceName": "ts-consignprice-service",
+  "endpoint": "/api/v1/consignpriceservice/consignprice",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignpriceservice/consignprice",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"initialPrice\":\"100\",\"initialWeight\":\"200\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"withinPrice\":\"150\",\"index\":\"1\",\"beyondPrice\":\"250\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "initialPrice": "100",
+          "initialWeight": "200",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "withinPrice": "150",
+          "index": "1",
+          "beyondPrice": "250"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignpriceservice/consignprice",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"initialPrice\":\"100\",\"initialWeight\":\"200\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"withinPrice\":\"150\",\"index\":\"1\",\"beyondPrice\":\"250\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "initialPrice": "100",
+          "initialWeight": "200",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "withinPrice": "150",
+          "index": "1",
+          "beyondPrice": "250"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignpriceservice/consignprice",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"initialPrice\":\"100\",\"initialWeight\":\"200\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"withinPrice\":\"150\",\"index\":\"1\",\"beyondPrice\":\"250\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "initialPrice": "100",
+          "initialWeight": "200",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "withinPrice": "150",
+          "index": "1",
+          "beyondPrice": "250"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access is denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignpriceservice/consignprice",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"initialPrice\":\"100\",\"initialWeight\":\"200\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"withinPrice\":\"150\",\"index\":\"1\",\"beyondPrice\":\"250\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "initialPrice": "100",
+          "initialWeight": "200",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "withinPrice": "150",
+          "index": "1",
+          "beyondPrice": "250"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should receive a 401 status due to an invalid token.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T03:41:11.334Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "consignprice",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

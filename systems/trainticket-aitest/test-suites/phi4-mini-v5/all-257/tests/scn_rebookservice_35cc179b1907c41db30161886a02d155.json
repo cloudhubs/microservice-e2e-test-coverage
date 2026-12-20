@@ -1,0 +1,244 @@
+{
+  "scenarioId": "scn_rebookservice:35cc179b1907c41db30161886a02d155",
+  "serviceName": "ts-rebook-service",
+  "endpoint": "/api/v1/rebookservice/rebook",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"orderId\":\"<value>\",\"seatType\":\"<value>\",\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "orderId": "<value>",
+          "seatType": "<value>",
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but downstream denies access, causing an under-permissive inconsistency. Expected 500 or error response due to OverPermissiveDownstream policy exposure.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"orderId\":\"<value>\",\"seatType\":\"<value>\",\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "orderId": "<value>",
+          "seatType": "<value>",
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in allowed_roles but downstream denies access, causing an under-permissive inconsistency. Expected 500 or error response due to OverPermissiveDownstream policy exposure.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"orderId\":\"<value>\",\"seatType\":\"<value>\",\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "orderId": "<value>",
+          "seatType": "<value>",
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in denied_roles but correctly denied access, expected 403 due to OverPermissiveDownstream policy exposure.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"orderId\":\"<value>\",\"seatType\":\"<value>\",\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "orderId": "<value>",
+          "seatType": "<value>",
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles but correctly denied access, expected 403 due to OverPermissiveDownstream policy exposure.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "PolicyExposure",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook",
+        "headersJson": "{\"Authorization\":\"NONE\"}",
+        "bodyJson": "{\"orderId\":\"<value>\",\"seatType\":\"<value>\",\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "NONE"
+        },
+        "body": {
+          "orderId": "<value>",
+          "seatType": "<value>",
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "Endpoint is not public, expected 401 or 403 for unauthenticated access.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "InvalidToken",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/rebookservice/rebook",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"orderId\":\"<value>\",\"seatType\":\"<value>\",\"loginId\":\"<value>\",\"oldTripId\":\"<value>\",\"tripId\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "orderId": "<value>",
+          "seatType": "<value>",
+          "loginId": "<value>",
+          "oldTripId": "<value>",
+          "tripId": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "Endpoint should reject corrupted/invalid tokens, expected 401.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T10:37:09.660Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "rebook",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

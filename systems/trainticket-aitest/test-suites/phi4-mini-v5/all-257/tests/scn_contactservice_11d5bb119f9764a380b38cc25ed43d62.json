@@ -1,0 +1,168 @@
+{
+  "scenarioId": "scn_contactservice:11d5bb119f9764a380b38cc25ed43d62",
+  "serviceName": "ts-contact-service",
+  "endpoint": "/api/v1/contactservice/contacts",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"12345\",\"documentType\":\"PASSPORT\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"phoneNumber\":\"13800000000\",\"name\":\"Alice Zhang\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "12345",
+          "documentType": "PASSPORT",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "phoneNumber": "13800000000",
+          "name": "Alice Zhang"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"12345\",\"documentType\":\"PASSPORT\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"phoneNumber\":\"13800000000\",\"name\":\"Alice Zhang\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "12345",
+          "documentType": "PASSPORT",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "phoneNumber": "13800000000",
+          "name": "Alice Zhang"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"NONE\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"12345\",\"documentType\":\"PASSPORT\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"phoneNumber\":\"13800000000\",\"name\":\"Alice Zhang\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "NONE"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "12345",
+          "documentType": "PASSPORT",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "phoneNumber": "13800000000",
+          "name": "Alice Zhang"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access is denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/contactservice/contacts",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"id\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"documentNumber\":\"12345\",\"documentType\":\"PASSPORT\",\"accountId\":\"550e8400-e29b-41d4-a716-446655440000\",\"phoneNumber\":\"13800000000\",\"name\":\"Alice Zhang\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "documentNumber": "12345",
+          "documentType": "PASSPORT",
+          "accountId": "550e8400-e29b-41d4-a716-446655440000",
+          "phoneNumber": "13800000000",
+          "name": "Alice Zhang"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN is not a valid role, so the endpoint should reject the request.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T04:39:31.705Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "contacts",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

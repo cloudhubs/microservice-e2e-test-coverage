@@ -1,0 +1,210 @@
+{
+  "scenarioId": "scn_consignservice:ef905478902a3d447dfd17b09e927d0d",
+  "serviceName": "ts-consign-service",
+  "endpoint": "/api/v1/consignservice/consigns",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignservice/consigns",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"from\":\"3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"accountId\":\"<value>\",\"to\":\"<value>\",\"consignee\":\"<value>\",\"isWithin\":\"<value>\",\"handleDate\":\"<value>\",\"targetDate\":\"<value>\",\"weight\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "from": "3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "accountId": "<value>",
+          "to": "<value>",
+          "consignee": "<value>",
+          "isWithin": "<value>",
+          "handleDate": "<value>",
+          "targetDate": "<value>",
+          "weight": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignservice/consigns",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"from\":\"3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"accountId\":\"<value>\",\"to\":\"<value>\",\"consignee\":\"<value>\",\"isWithin\":\"<value>\",\"handleDate\":\"<value>\",\"targetDate\":\"<value>\",\"weight\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "from": "3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "accountId": "<value>",
+          "to": "<value>",
+          "consignee": "<value>",
+          "isWithin": "<value>",
+          "handleDate": "<value>",
+          "targetDate": "<value>",
+          "weight": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignservice/consigns",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"from\":\"3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"accountId\":\"<value>\",\"to\":\"<value>\",\"consignee\":\"<value>\",\"isWithin\":\"<value>\",\"handleDate\":\"<value>\",\"targetDate\":\"<value>\",\"weight\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "from": "3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "accountId": "<value>",
+          "to": "<value>",
+          "consignee": "<value>",
+          "isWithin": "<value>",
+          "handleDate": "<value>",
+          "targetDate": "<value>",
+          "weight": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "rationale": "is_public is false, so ANONYMOUS should not be allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/consignservice/consigns",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"orderId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"from\":\"3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"accountId\":\"<value>\",\"to\":\"<value>\",\"consignee\":\"<value>\",\"isWithin\":\"<value>\",\"handleDate\":\"<value>\",\"targetDate\":\"<value>\",\"weight\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "String"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "orderId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "from": "3f2b8c1e-9d4a-4e7b-8c6f-1a2b3c4d5e6f",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "accountId": "<value>",
+          "to": "<value>",
+          "consignee": "<value>",
+          "isWithin": "<value>",
+          "handleDate": "<value>",
+          "targetDate": "<value>",
+          "weight": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401,
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should not be allowed, expecting 401 or 403.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T04:19:41.720Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "consigns",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

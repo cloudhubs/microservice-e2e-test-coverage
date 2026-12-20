@@ -1,0 +1,217 @@
+{
+  "scenarioId": "scn_travelservice:650375bd4b6277d2c4c8668cf64e9f29",
+  "serviceName": "ts-travel-service",
+  "endpoint": "/api/v1/travelservice/trips",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b8d9e8-9a2b-4e5c-9a8f-9a9b-9a9a-9a9a-9a9a-9a9a-9a9a\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Beijing, Guangzhou, Shenzhen\",\"loginId\":\"admin123\",\"trainTypeName\":\"G-Class\",\"terminalStationName\":\"Beijing\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b8d9e8-9a2b-4e5c-9a8f-9a9b-9a9a-9a9a-9a9a-9a9a-9a9a",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Beijing, Guangzhou, Shenzhen",
+          "loginId": "admin123",
+          "trainTypeName": "G-Class",
+          "terminalStationName": "Beijing"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Beijing, Guangzhou, Shenzhen\",\"loginId\":\"user123\",\"trainTypeName\":\"G-Class\",\"terminalStationName\":\"Beijing\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Beijing, Guangzhou, Shenzhen",
+          "loginId": "user123",
+          "trainTypeName": "G-Class",
+          "terminalStationName": "Beijing"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Beijing, Guangzhou, Shenzhen\",\"loginId\":\"admin123\",\"trainTypeName\":\"G-Class\",\"terminalStationName\":\"Beijing\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Beijing, Guangzhou, Shenzhen",
+          "loginId": "admin123",
+          "trainTypeName": "G-Class",
+          "terminalStationName": "Beijing"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, but the endpoint is PUBLIC, so ANONYMOUS access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Beijing, Guangzhou, Shenzhen\",\"loginId\":\"admin123\",\"trainTypeName\":\"G-Class\",\"terminalStationName\":\"Beijing\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Beijing, Guangzhou, Shenzhen",
+          "loginId": "admin123",
+          "trainTypeName": "G-Class",
+          "terminalStationName": "Beijing"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access is not allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/travelservice/trips",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"tripId\":\"7c9e6679-7425-40de-944b-e07fc1f90ae7\",\"routeId\":\"f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai\",\"endTime\":\"2023-04-01T10:00:00Z\",\"stationsName\":\"Beijing, Guangzhou, Shenzhen\",\"loginId\":\"admin123\",\"trainTypeName\":\"G-Class\",\"terminalStationName\":\"Beijing\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "tripId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "routeId": "f4b8d9e8-9a2b-4e5c-9a8f-9a9a-9a9a-9a9a-9a9a-9a9a-9a9a",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai",
+          "endTime": "2023-04-01T10:00:00Z",
+          "stationsName": "Beijing, Guangzhou, Shenzhen",
+          "loginId": "admin123",
+          "trainTypeName": "G-Class",
+          "terminalStationName": "Beijing"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should result in an authentication error.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T21:29:18.472Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "trips",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

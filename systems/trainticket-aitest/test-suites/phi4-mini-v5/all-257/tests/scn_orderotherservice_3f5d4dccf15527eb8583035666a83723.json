@@ -1,0 +1,179 @@
+{
+  "scenarioId": "scn_orderotherservice:3f5d4dccf15527eb8583035666a83723",
+  "serviceName": "ts-order-other-service",
+  "endpoint": "/api/v1/orderOtherService/orderOther/refresh",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderOtherService/orderOther/refresh",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"travelDateEnd\":\"<value>\",\"enableBoughtDateQuery\":\"<value>\",\"travelDateStart\":\"<value>\",\"boughtDateEnd\":\"<value>\",\"enableStateQuery\":\"<value>\",\"enableTravelDateQuery\":\"<value>\",\"state\":\"<value>\",\"loginId\":\"<value>\",\"boughtDateStart\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "travelDateEnd": "<value>",
+          "enableBoughtDateQuery": "<value>",
+          "travelDateStart": "<value>",
+          "boughtDateEnd": "<value>",
+          "enableStateQuery": "<value>",
+          "enableTravelDateQuery": "<value>",
+          "state": "<value>",
+          "loginId": "<value>",
+          "boughtDateStart": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderOtherService/orderOther/refresh",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"travelDateEnd\":\"<value>\",\"enableBoughtDateQuery\":\"<value>\",\"travelDateStart\":\"<value>\",\"boughtDateEnd\":\"<value>\",\"enableStateQuery\":\"<value>\",\"enableTravelDateQuery\":\"<value>\",\"state\":\"<value>\",\"loginId\":\"<value>\",\"boughtDateStart\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "travelDateEnd": "<value>",
+          "enableBoughtDateQuery": "<value>",
+          "travelDateStart": "<value>",
+          "boughtDateEnd": "<value>",
+          "enableStateQuery": "<value>",
+          "enableTravelDateQuery": "<value>",
+          "state": "<value>",
+          "loginId": "<value>",
+          "boughtDateStart": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderOtherService/orderOther/refresh",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"travelDateEnd\":\"<value>\",\"enableBoughtDateQuery\":\"<value>\",\"travelDateStart\":\"<value>\",\"boughtDateEnd\":\"<value>\",\"enableStateQuery\":\"<value>\",\"enableTravelDateQuery\":\"<value>\",\"state\":\"<value>\",\"loginId\":\"<value>\",\"boughtDateStart\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "travelDateEnd": "<value>",
+          "enableBoughtDateQuery": "<value>",
+          "travelDateStart": "<value>",
+          "boughtDateEnd": "<value>",
+          "enableStateQuery": "<value>",
+          "enableTravelDateQuery": "<value>",
+          "state": "<value>",
+          "loginId": "<value>",
+          "boughtDateStart": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is true, so ANONYMOUS access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderOtherService/orderOther/refresh",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"travelDateEnd\":\"<value>\",\"enableBoughtDateQuery\":\"<value>\",\"travelDateStart\":\"<value>\",\"boughtDateEnd\":\"<value>\",\"enableStateQuery\":\"<value>\",\"enableTravelDateQuery\":\"<value>\",\"state\":\"<value>\",\"loginId\":\"<value>\",\"boughtDateStart\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "travelDateEnd": "<value>",
+          "enableBoughtDateQuery": "<value>",
+          "travelDateStart": "<value>",
+          "boughtDateEnd": "<value>",
+          "enableStateQuery": "<value>",
+          "enableTravelDateQuery": "<value>",
+          "state": "<value>",
+          "loginId": "<value>",
+          "boughtDateStart": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should not be allowed and should return a 401 status code.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T07:43:07.931Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "refresh",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "scenarioId": "scn_travel2service:064e6daaa4ced445f1a0d6db17d9c7c1",
+  "serviceName": "ts-travel2-service",
+  "endpoint": "/api/v1/travel2service/trips",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"trainTypeName\":\"High Speed Rail\",\"terminalStationName\":\"Shanghai Hongqiao\",\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"startTime\":\"2026-12-01\",\"startStationName\":\"Shanghai Hongqiao\",\"routeId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"endTime\":\"2026-12-01\",\"loginId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"stationsName\":\"Shanghai Hongqiao\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "trainTypeName": "High Speed Rail",
+          "terminalStationName": "Shanghai Hongqiao",
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "startTime": "2026-12-01",
+          "startStationName": "Shanghai Hongqiao",
+          "routeId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "endTime": "2026-12-01",
+          "loginId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "stationsName": "Shanghai Hongqiao"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"trainTypeName\":\"High Speed Rail\",\"terminalStationName\":\"Shanghai Hongqiao\",\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"startTime\":\"2026-12-01\",\"startStationName\":\"Shanghai Hongqiao\",\"routeId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"endTime\":\"2026-12-01\",\"loginId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"stationsName\":\"Shanghai Hongqiao\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "trainTypeName": "High Speed Rail",
+          "terminalStationName": "Shanghai Hongqiao",
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "startTime": "2026-12-01",
+          "startStationName": "Shanghai Hongqiao",
+          "routeId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "endTime": "2026-12-01",
+          "loginId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "stationsName": "Shanghai Hongqiao"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{}",
+        "bodyJson": "{\"trainTypeName\":\"High Speed Rail\",\"terminalStationName\":\"Shanghai Hongqiao\",\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"startTime\":\"2026-12-01\",\"startStationName\":\"Shanghai Hongqiao\",\"routeId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"endTime\":\"2026-12-01\",\"loginId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"stationsName\":\"Shanghai Hongqiao\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {},
+        "body": {
+          "trainTypeName": "High Speed Rail",
+          "terminalStationName": "Shanghai Hongqiao",
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "startTime": "2026-12-01",
+          "startStationName": "Shanghai Hongqiao",
+          "routeId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "endTime": "2026-12-01",
+          "loginId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "stationsName": "Shanghai Hongqiao"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "rationale": "is_public is false, so a call without a token is denied.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/travel2service/trips",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"trainTypeName\":\"High Speed Rail\",\"terminalStationName\":\"Shanghai Hongqiao\",\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"startTime\":\"2026-12-01\",\"startStationName\":\"Shanghai Hongqiao\",\"routeId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"endTime\":\"2026-12-01\",\"loginId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"stationsName\":\"Shanghai Hongqiao\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "trainTypeName": "High Speed Rail",
+          "terminalStationName": "Shanghai Hongqiao",
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "startTime": "2026-12-01",
+          "startStationName": "Shanghai Hongqiao",
+          "routeId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "endTime": "2026-12-01",
+          "loginId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "stationsName": "Shanghai Hongqiao"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "INVALID_TOKEN is always denied.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-18T06:12:59.335Z",
+  "llmModel": "llama3.1:8b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "trips",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

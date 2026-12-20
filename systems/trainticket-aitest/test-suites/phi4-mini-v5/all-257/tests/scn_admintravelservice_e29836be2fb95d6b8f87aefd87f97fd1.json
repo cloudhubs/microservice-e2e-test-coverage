@@ -1,0 +1,226 @@
+{
+  "scenarioId": "scn_admintravelservice:e29836be2fb95d6b8f87aefd87f97fd1",
+  "serviceName": "ts-admintravel-service",
+  "endpoint": "/api/v1/admintravelservice/admintravel",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/admintravelservice/admintravel",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"trainTypeName\":\"Express\",\"terminalStationName\":\"Shanghai\",\"tripId\":\"abc123\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai Station\",\"routeId\":\"route-001\",\"endTime\":\"2023-04-01T10:00:00Z\",\"loginId\":\"admin\",\"stationsName\":\"Shanghai Station, Nanjing Station\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "trainTypeName": "Express",
+          "terminalStationName": "Shanghai",
+          "tripId": "abc123",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai Station",
+          "routeId": "route-001",
+          "endTime": "2023-04-01T10:00:00Z",
+          "loginId": "admin",
+          "stationsName": "Shanghai Station, Nanjing Station"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service 'travelservice:650375bd4b6277d2c4c8668cf64e9f29' is under-permissive, denying access that the upstream service allows. This is an UnderPermissiveDownstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/admintravelservice/admintravel",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"trainTypeName\":\"Express\",\"terminalStationName\":\"Shanghai\",\"tripId\":\"abc123\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai Station\",\"routeId\":\"route-001\",\"endTime\":\"2023-04-01T10:00:00Z\",\"loginId\":\"admin\",\"stationsName\":\"Shanghai Station, Nanjing Station\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "trainTypeName": "Express",
+          "terminalStationName": "Shanghai",
+          "tripId": "abc123",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai Station",
+          "routeId": "route-001",
+          "endTime": "2023-04-01T10:00:00Z",
+          "loginId": "admin",
+          "stationsName": "Shanghai Station, Nanjing Station"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service 'travel2service:d06d46b218537ccbdd0c12c4653efc4a' is over-permissive, allowing access that the upstream service denies. This is an OverPermissiveDownstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/admintravelservice/admintravel",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"trainTypeName\":\"Express\",\"terminalStationName\":\"Shanghai\",\"tripId\":\"abc123\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai Station\",\"routeId\":\"route-001\",\"endTime\":\"2023-04-01T10:00:00Z\",\"loginId\":\"user\",\"stationsName\":\"Shanghai Station, Nanjing Station\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "trainTypeName": "Express",
+          "terminalStationName": "Shanghai",
+          "tripId": "abc123",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai Station",
+          "routeId": "route-001",
+          "endTime": "2023-04-01T10:00:00Z",
+          "loginId": "user",
+          "stationsName": "Shanghai Station, Nanjing Station"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles and should not be allowed to access the endpoint.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/admintravelservice/admintravel",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"NONE\"}",
+        "bodyJson": "{\"trainTypeName\":\"Express\",\"terminalStationName\":\"Shanghai\",\"tripId\":\"abc123\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai Station\",\"routeId\":\"route-001\",\"endTime\":\"2023-04-01T10:00:00Z\",\"loginId\":\"admin\",\"stationsName\":\"Shanghai Station, Nanjing Station\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "NONE"
+        },
+        "body": {
+          "trainTypeName": "Express",
+          "terminalStationName": "Shanghai",
+          "tripId": "abc123",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai Station",
+          "routeId": "route-001",
+          "endTime": "2023-04-01T10:00:00Z",
+          "loginId": "admin",
+          "stationsName": "Shanghai Station, Nanjing Station"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is not public, so an anonymous request should receive a 403.",
+      "sensitivityLevel": "",
+      "testPriority": "MEDIUM"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/admintravelservice/admintravel",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"trainTypeName\":\"Express\",\"terminalStationName\":\"Shanghai\",\"tripId\":\"abc123\",\"startTime\":\"2023-04-01T08:00:00Z\",\"startStationName\":\"Shanghai Station\",\"routeId\":\"route-001\",\"endTime\":\"2023-04-01T10:00:00Z\",\"loginId\":\"admin\",\"stationsName\":\"Shanghai Station, Nanjing Station\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "trainTypeName": "Express",
+          "terminalStationName": "Shanghai",
+          "tripId": "abc123",
+          "startTime": "2023-04-01T08:00:00Z",
+          "startStationName": "Shanghai Station",
+          "routeId": "route-001",
+          "endTime": "2023-04-01T10:00:00Z",
+          "loginId": "admin",
+          "stationsName": "Shanghai Station, Nanjing Station"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "An invalid token should result in a 401 Unauthorized response.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T02:04:36.914Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "admintravel",
+    "isIdempotent": false,
+    "sensitivityType": "INTERNAL",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

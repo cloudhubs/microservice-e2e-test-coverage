@@ -1,0 +1,226 @@
+{
+  "scenarioId": "scn_trainservice:3f208f00e4b1417fc0632fecfcdddc9f",
+  "serviceName": "ts-train-service",
+  "endpoint": "/api/v1/trainservice/trains",
+  "method": "PUT",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/trainservice/trains",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"averageSpeed\":\"150\",\"name\":\"Express\",\"confortClass\":\"First Class\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"economyClass\":\"Economy Class\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "averageSpeed": "150",
+          "name": "Express",
+          "confortClass": "First Class",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "economyClass": "Economy Class"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/trainservice/trains",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"averageSpeed\":\"150\",\"name\":\"Express\",\"confortClass\":\"First Class\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"economyClass\":\"Economy Class\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "averageSpeed": "150",
+          "name": "Express",
+          "confortClass": "First Class",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "economyClass": "Economy Class"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/trainservice/trains",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"averageSpeed\":\"150\",\"name\":\"Express\",\"confortClass\":\"First Class\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"economyClass\":\"Economy Class\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "averageSpeed": "150",
+          "name": "Express",
+          "confortClass": "First Class",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "economyClass": "Economy Class"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, but the endpoint is PUBLIC, allowing ANONYMOUS access.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/trainservice/trains",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"averageSpeed\":\"150\",\"name\":\"Express\",\"confortClass\":\"First Class\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"economyClass\":\"Economy Class\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "averageSpeed": "150",
+          "name": "Express",
+          "confortClass": "First Class",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "economyClass": "Economy Class"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is false, so ANONYMOUS access should be denied.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "PUT",
+        "url": "/api/v1/trainservice/trains",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"averageSpeed\":\"150\",\"name\":\"Express\",\"confortClass\":\"First Class\",\"id\":\"550e8400-e29b-41d4-a716-446655440000\",\"economyClass\":\"Economy Class\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [
+          {
+            "name": "id",
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "type": "Long"
+          }
+        ],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "averageSpeed": "150",
+          "name": "Express",
+          "confortClass": "First Class",
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "economyClass": "Economy Class"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should receive a 401 status due to an invalid token.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T19:17:52.272Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "trains",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "scenarioId": "scn_notifyservice:be4649dca5c61b3312a9888dd6af7dae",
+  "serviceName": "ts-notify-service",
+  "endpoint": "/api/v1/notifyservice/notification/order_cancel_success",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"price\":\"<value>\",\"username\":\"<value>\",\"id\":\"<value>\",\"email\":\"<value>\",\"startTime\":\"<value>\",\"orderNumber\":\"<value>\",\"endPlace\":\"<value>\",\"seatNumber\":\"<value>\",\"seatClass\":\"<value>\",\"sendStatus\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "price": "<value>",
+          "username": "<value>",
+          "id": "<value>",
+          "email": "<value>",
+          "startTime": "<value>",
+          "orderNumber": "<value>",
+          "endPlace": "<value>",
+          "seatNumber": "<value>",
+          "seatClass": "<value>",
+          "sendStatus": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"price\":\"<value>\",\"username\":\"<value>\",\"id\":\"<value>\",\"email\":\"<value>\",\"startTime\":\"<value>\",\"orderNumber\":\"<value>\",\"endPlace\":\"<value>\",\"seatNumber\":\"<value>\",\"seatClass\":\"<value>\",\"sendStatus\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "price": "<value>",
+          "username": "<value>",
+          "id": "<value>",
+          "email": "<value>",
+          "startTime": "<value>",
+          "orderNumber": "<value>",
+          "endPlace": "<value>",
+          "seatNumber": "<value>",
+          "seatClass": "<value>",
+          "sendStatus": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"price\":\"<value>\",\"username\":\"<value>\",\"id\":\"<value>\",\"email\":\"<value>\",\"startTime\":\"<value>\",\"orderNumber\":\"<value>\",\"endPlace\":\"<value>\",\"seatNumber\":\"<value>\",\"seatClass\":\"<value>\",\"sendStatus\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "price": "<value>",
+          "username": "<value>",
+          "id": "<value>",
+          "email": "<value>",
+          "startTime": "<value>",
+          "orderNumber": "<value>",
+          "endPlace": "<value>",
+          "seatNumber": "<value>",
+          "seatClass": "<value>",
+          "sendStatus": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is true, so ANONYMOUS access is allowed.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Content-Type\":\"application/json\",\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"startPlace\":\"<value>\",\"price\":\"<value>\",\"username\":\"<value>\",\"id\":\"<value>\",\"email\":\"<value>\",\"startTime\":\"<value>\",\"orderNumber\":\"<value>\",\"endPlace\":\"<value>\",\"seatNumber\":\"<value>\",\"seatClass\":\"<value>\",\"sendStatus\":\"<value>\",\"date\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "startPlace": "<value>",
+          "price": "<value>",
+          "username": "<value>",
+          "id": "<value>",
+          "email": "<value>",
+          "startTime": "<value>",
+          "orderNumber": "<value>",
+          "endPlace": "<value>",
+          "seatNumber": "<value>",
+          "seatClass": "<value>",
+          "sendStatus": "<value>",
+          "date": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "INVALID_TOKEN should not be allowed, expecting 401 or 403.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T07:17:13.008Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "order_cancel_success",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

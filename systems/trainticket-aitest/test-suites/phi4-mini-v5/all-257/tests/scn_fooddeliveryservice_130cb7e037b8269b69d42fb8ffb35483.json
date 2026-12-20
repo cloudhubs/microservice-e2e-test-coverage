@@ -1,0 +1,256 @@
+{
+  "scenarioId": "scn_fooddeliveryservice:130cb7e037b8269b69d42fb8ffb35483",
+  "serviceName": "ts-fooddelivery-service",
+  "endpoint": "/api/v1/fooddeliveryservice/orders",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/fooddeliveryservice/orders",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"id\":\"<value>\",\"foodList\":[{\"price\":\"<value>\",\"foodName\":\"<value>\"}],\"stationFoodStoreId\":\"<value>\",\"deliveryTime\":\"<value>\",\"deliveryFee\":\"<value>\",\"tripId\":\"<value>\",\"createdTime\":\"<value>\",\"seatNo\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "id": "<value>",
+          "foodList": [
+            {
+              "price": "<value>",
+              "foodName": "<value>"
+            }
+          ],
+          "stationFoodStoreId": "<value>",
+          "deliveryTime": "<value>",
+          "deliveryFee": "<value>",
+          "tripId": "<value>",
+          "createdTime": "<value>",
+          "seatNo": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles but the downstream service 'ts-stationfood-service' denies access, causing an under-permissive downstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": true,
+      "inconsistencyType": "UnderPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/fooddeliveryservice/orders",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"id\":\"<value>\",\"foodList\":[{\"price\":\"<value>\",\"foodName\":\"<value>\"}],\"stationFoodStoreId\":\"<value>\",\"deliveryTime\":\"<value>\",\"deliveryFee\":\"<value>\",\"tripId\":\"<value>\",\"createdTime\":\"<value>\",\"seatNo\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "id": "<value>",
+          "foodList": [
+            {
+              "price": "<value>",
+              "foodName": "<value>"
+            }
+          ],
+          "stationFoodStoreId": "<value>",
+          "deliveryTime": "<value>",
+          "deliveryFee": "<value>",
+          "tripId": "<value>",
+          "createdTime": "<value>",
+          "seatNo": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 500,
+        "statusRange": "5xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          500,
+          502,
+          503,
+          403
+        ]
+      },
+      "rationale": "ROLE_USER is in allowed_roles but the downstream service 'ts-stationfood-service' denies access, causing an under-permissive downstream inconsistency.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/fooddeliveryservice/orders",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"id\":\"<value>\",\"foodList\":[{\"price\":\"<value>\",\"foodName\":\"<value>\"}],\"stationFoodStoreId\":\"<value>\",\"deliveryTime\":\"<value>\",\"deliveryFee\":\"<value>\",\"tripId\":\"<value>\",\"createdTime\":\"<value>\",\"seatNo\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "id": "<value>",
+          "foodList": [
+            {
+              "price": "<value>",
+              "foodName": "<value>"
+            }
+          ],
+          "stationFoodStoreId": "<value>",
+          "deliveryTime": "<value>",
+          "deliveryFee": "<value>",
+          "tripId": "<value>",
+          "createdTime": "<value>",
+          "seatNo": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in denied_roles and should not be allowed, consistent with expected behavior.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "OverPermissiveDownstream",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/fooddeliveryservice/orders",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"id\":\"<value>\",\"foodList\":[{\"price\":\"<value>\",\"foodName\":\"<value>\"}],\"stationFoodStoreId\":\"<value>\",\"deliveryTime\":\"<value>\",\"deliveryFee\":\"<value>\",\"tripId\":\"<value>\",\"createdTime\":\"<value>\",\"seatNo\":\"<value>\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "id": "<value>",
+          "foodList": [
+            {
+              "price": "<value>",
+              "foodName": "<value>"
+            }
+          ],
+          "stationFoodStoreId": "<value>",
+          "deliveryTime": "<value>",
+          "deliveryFee": "<value>",
+          "tripId": "<value>",
+          "createdTime": "<value>",
+          "seatNo": "<value>"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles and should not be allowed, consistent with expected behavior.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/fooddeliveryservice/orders",
+        "headersJson": "{}",
+        "bodyJson": "{}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {},
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "The endpoint is public, allowing unauthenticated access.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/fooddeliveryservice/orders",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {}
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          400,
+          403,
+          500,
+          502,
+          503
+        ]
+      },
+      "rationale": "The endpoint should reject corrupted or invalid tokens.",
+      "sensitivityLevel": "",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-19T05:53:53.736Z",
+  "llmModel": "phi4-mini",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "orders",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}
