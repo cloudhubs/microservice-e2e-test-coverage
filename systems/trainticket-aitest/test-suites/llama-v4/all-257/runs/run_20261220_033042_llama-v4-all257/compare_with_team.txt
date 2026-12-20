@@ -1,0 +1,4 @@
+cases in the team's file: 1028 | found in this run: 1028 | same status: 1028 | different: 0 | not found: 0
+runner's own check in this run: 913 pass, 115 fail | team file: 115 not passed
+our cases that are not in the team's file: 0
+of the team's 115 not-passed cases, we got the same status in 115

@@ -1,0 +1,432 @@
+{
+  "scenarioId": "scn_trainservice:b9d49e86fd497d6f676a4bd244cb9a9a",
+  "serviceName": "ts-train-service",
+  "endpoint": "/api/v1/trainservice/trains",
+  "method": "GET",
+  "executedAt": "2026-12-20T03:37:09.883Z",
+  "baseUrl": "http://localhost:8888",
+  "totalTestCases": 4,
+  "passed": 4,
+  "failed": 0,
+  "testCaseResults": [
+    {
+      "role": "ROLE_ADMIN",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 20 Dec 2026 03:37:09 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "success",
+          "data": [
+            {
+              "id": "1e7d2b7d-79ea-4b01-a990-6a2a4d95bdf2",
+              "name": "City Maps",
+              "economyClass": 1,
+              "confortClass": 1,
+              "averageSpeed": 1
+            },
+            {
+              "id": "304d1e94-73fb-4c88-bba6-32257303e87c",
+              "name": "TeKuai",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "376fde05-d43b-4fa8-a863-c8d26aea2943",
+              "name": "GaoTieOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 250
+            },
+            {
+              "id": "465e7681-032f-4839-aa59-581e01df7314",
+              "name": "KuaiSu",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 90
+            },
+            {
+              "id": "6c616d17-e009-4951-a6d2-337585c098b4",
+              "name": "ZhiDa",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "aedade1f-9160-4a53-9917-82d0bb88c4f8",
+              "name": "GaoTieTwo",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 200
+            },
+            {
+              "id": "e15e1f10-da26-4cf9-8994-b1170d726f38",
+              "name": "DongCheOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 180
+            }
+          ]
+        },
+        "responseTimeMs": 11.609415000000013,
+        "bodySizeBytes": 959,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ROLE_USER",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 20 Dec 2026 03:37:09 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "success",
+          "data": [
+            {
+              "id": "1e7d2b7d-79ea-4b01-a990-6a2a4d95bdf2",
+              "name": "City Maps",
+              "economyClass": 1,
+              "confortClass": 1,
+              "averageSpeed": 1
+            },
+            {
+              "id": "304d1e94-73fb-4c88-bba6-32257303e87c",
+              "name": "TeKuai",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "376fde05-d43b-4fa8-a863-c8d26aea2943",
+              "name": "GaoTieOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 250
+            },
+            {
+              "id": "465e7681-032f-4839-aa59-581e01df7314",
+              "name": "KuaiSu",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 90
+            },
+            {
+              "id": "6c616d17-e009-4951-a6d2-337585c098b4",
+              "name": "ZhiDa",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "aedade1f-9160-4a53-9917-82d0bb88c4f8",
+              "name": "GaoTieTwo",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 200
+            },
+            {
+              "id": "e15e1f10-da26-4cf9-8994-b1170d726f38",
+              "name": "DongCheOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 180
+            }
+          ]
+        },
+        "responseTimeMs": 13.980142,
+        "bodySizeBytes": 959,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ANONYMOUS",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 20 Dec 2026 03:37:09 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "success",
+          "data": [
+            {
+              "id": "1e7d2b7d-79ea-4b01-a990-6a2a4d95bdf2",
+              "name": "City Maps",
+              "economyClass": 1,
+              "confortClass": 1,
+              "averageSpeed": 1
+            },
+            {
+              "id": "304d1e94-73fb-4c88-bba6-32257303e87c",
+              "name": "TeKuai",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "376fde05-d43b-4fa8-a863-c8d26aea2943",
+              "name": "GaoTieOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 250
+            },
+            {
+              "id": "465e7681-032f-4839-aa59-581e01df7314",
+              "name": "KuaiSu",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 90
+            },
+            {
+              "id": "6c616d17-e009-4951-a6d2-337585c098b4",
+              "name": "ZhiDa",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 120
+            },
+            {
+              "id": "aedade1f-9160-4a53-9917-82d0bb88c4f8",
+              "name": "GaoTieTwo",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 200
+            },
+            {
+              "id": "e15e1f10-da26-4cf9-8994-b1170d726f38",
+              "name": "DongCheOne",
+              "economyClass": 2147483647,
+              "confortClass": 2147483647,
+              "averageSpeed": 180
+            }
+          ]
+        },
+        "responseTimeMs": 9.940478999999982,
+        "bodySizeBytes": 959,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      }
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "passed": true,
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "actual": {
+        "statusCode": 403,
+        "headers": {
+          "content-length": "0",
+          "date": "Sun, 20 Dec 2026 03:37:09 GMT",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": "",
+        "responseTimeMs": 8.12186399999996,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": true,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 401,
+          "actualStatus": 403,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    }
+  ],
+  "summary": {
+    "overallPassed": true,
+    "failureReasons": [],
+    "executionTimeMs": 267
+  }
+}

@@ -1,0 +1,783 @@
+{
+  "scenarioId": "scn_stationfoodservice:368e7e41364e0b615581509dfe1e706f",
+  "serviceName": "ts-stationfood-service",
+  "endpoint": "/api/v1/stationfoodservice/stationfoodstores",
+  "method": "GET",
+  "executedAt": "2026-12-20T03:36:27.759Z",
+  "baseUrl": "http://localhost:8888",
+  "totalTestCases": 4,
+  "passed": 4,
+  "failed": 0,
+  "testCaseResults": [
+    {
+      "role": "ROLE_ADMIN",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 20 Dec 2026 03:36:27 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Success",
+          "data": [
+            {
+              "id": "246b076b-cd88-4dfb-871e-ec55457b4c4b",
+              "stationName": "beijing",
+              "storeName": "Delicious",
+              "telephone": "237452946",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Hot Chocolate",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Pineapple Pie",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "2f2a800d-f1c7-489f-818a-f5a9928b4c0c",
+              "stationName": "taiyuan",
+              "storeName": "GOODWILL",
+              "telephone": "23753855",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Karubi Beef",
+                  "price": 1.2
+                },
+                {
+                  "foodName": " Low Fat Yogurt Blackberry",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "444d2f58-5d30-40b1-ad0e-be2b98058e8b",
+              "stationName": "suzhou",
+              "storeName": "Roman Holiday",
+              "telephone": "3769464",
+              "businessTime": "09:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "4a935afc-f6f4-4981-95f6-be31b2a35b19",
+              "stationName": "shanghai",
+              "storeName": "KFC",
+              "telephone": "01-234567",
+              "businessTime": "10:00-20:00",
+              "deliveryFee": 20,
+              "foodList": [
+                {
+                  "foodName": "Hamburger",
+                  "price": 5
+                },
+                {
+                  "foodName": "Cola",
+                  "price": 2
+                },
+                {
+                  "foodName": "Chicken",
+                  "price": 10.5
+                }
+              ]
+            },
+            {
+              "id": "848cdfc2-a3e0-456b-8901-dc04b60754f0",
+              "stationName": "shanghai",
+              "storeName": "Good Taste",
+              "telephone": "6228480012",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 10,
+              "foodList": [
+                {
+                  "foodName": "Rice",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Chicken Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "a79682c9-ae58-4d05-8bc9-e1715dcc7d8e",
+              "stationName": "nanjing",
+              "storeName": "Burger King",
+              "telephone": "88348215681",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "c8e607bd-2d93-45ba-b9a4-a6e3630c346b",
+              "stationName": "nanjing",
+              "storeName": "McDonald's",
+              "telephone": "2836485",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Mac",
+                  "price": 2.2
+                },
+                {
+                  "foodName": "McChicken",
+                  "price": 1.5
+                }
+              ]
+            },
+            {
+              "id": "eb11be42-f259-4da3-99bd-457573b3a6b3",
+              "stationName": "beijing",
+              "storeName": "Perfect",
+              "telephone": "975335664",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "French Fries",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Vegetable Seafood Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "f49d9631-1438-47bd-8cd0-baa03c139a92",
+              "stationName": "nanjing",
+              "storeName": "Pizza Hut",
+              "telephone": "2382614",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            }
+          ]
+        },
+        "responseTimeMs": 36.674238,
+        "bodySizeBytes": 2361,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ROLE_USER",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 20 Dec 2026 03:36:27 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Success",
+          "data": [
+            {
+              "id": "246b076b-cd88-4dfb-871e-ec55457b4c4b",
+              "stationName": "beijing",
+              "storeName": "Delicious",
+              "telephone": "237452946",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Hot Chocolate",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Pineapple Pie",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "2f2a800d-f1c7-489f-818a-f5a9928b4c0c",
+              "stationName": "taiyuan",
+              "storeName": "GOODWILL",
+              "telephone": "23753855",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Karubi Beef",
+                  "price": 1.2
+                },
+                {
+                  "foodName": " Low Fat Yogurt Blackberry",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "444d2f58-5d30-40b1-ad0e-be2b98058e8b",
+              "stationName": "suzhou",
+              "storeName": "Roman Holiday",
+              "telephone": "3769464",
+              "businessTime": "09:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "4a935afc-f6f4-4981-95f6-be31b2a35b19",
+              "stationName": "shanghai",
+              "storeName": "KFC",
+              "telephone": "01-234567",
+              "businessTime": "10:00-20:00",
+              "deliveryFee": 20,
+              "foodList": [
+                {
+                  "foodName": "Hamburger",
+                  "price": 5
+                },
+                {
+                  "foodName": "Cola",
+                  "price": 2
+                },
+                {
+                  "foodName": "Chicken",
+                  "price": 10.5
+                }
+              ]
+            },
+            {
+              "id": "848cdfc2-a3e0-456b-8901-dc04b60754f0",
+              "stationName": "shanghai",
+              "storeName": "Good Taste",
+              "telephone": "6228480012",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 10,
+              "foodList": [
+                {
+                  "foodName": "Rice",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Chicken Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "a79682c9-ae58-4d05-8bc9-e1715dcc7d8e",
+              "stationName": "nanjing",
+              "storeName": "Burger King",
+              "telephone": "88348215681",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "c8e607bd-2d93-45ba-b9a4-a6e3630c346b",
+              "stationName": "nanjing",
+              "storeName": "McDonald's",
+              "telephone": "2836485",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Mac",
+                  "price": 2.2
+                },
+                {
+                  "foodName": "McChicken",
+                  "price": 1.5
+                }
+              ]
+            },
+            {
+              "id": "eb11be42-f259-4da3-99bd-457573b3a6b3",
+              "stationName": "beijing",
+              "storeName": "Perfect",
+              "telephone": "975335664",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "French Fries",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Vegetable Seafood Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "f49d9631-1438-47bd-8cd0-baa03c139a92",
+              "stationName": "nanjing",
+              "storeName": "Pizza Hut",
+              "telephone": "2382614",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            }
+          ]
+        },
+        "responseTimeMs": 17.542140000000018,
+        "bodySizeBytes": 2361,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    },
+    {
+      "role": "ANONYMOUS",
+      "passed": true,
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "actual": {
+        "statusCode": 200,
+        "headers": {
+          "content-type": "application/json",
+          "date": "Sun, 20 Dec 2026 03:36:27 GMT",
+          "transfer-encoding": "chunked",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": {
+          "status": 1,
+          "msg": "Success",
+          "data": [
+            {
+              "id": "246b076b-cd88-4dfb-871e-ec55457b4c4b",
+              "stationName": "beijing",
+              "storeName": "Delicious",
+              "telephone": "237452946",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Hot Chocolate",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Pineapple Pie",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "2f2a800d-f1c7-489f-818a-f5a9928b4c0c",
+              "stationName": "taiyuan",
+              "storeName": "GOODWILL",
+              "telephone": "23753855",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Karubi Beef",
+                  "price": 1.2
+                },
+                {
+                  "foodName": " Low Fat Yogurt Blackberry",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "444d2f58-5d30-40b1-ad0e-be2b98058e8b",
+              "stationName": "suzhou",
+              "storeName": "Roman Holiday",
+              "telephone": "3769464",
+              "businessTime": "09:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "4a935afc-f6f4-4981-95f6-be31b2a35b19",
+              "stationName": "shanghai",
+              "storeName": "KFC",
+              "telephone": "01-234567",
+              "businessTime": "10:00-20:00",
+              "deliveryFee": 20,
+              "foodList": [
+                {
+                  "foodName": "Hamburger",
+                  "price": 5
+                },
+                {
+                  "foodName": "Cola",
+                  "price": 2
+                },
+                {
+                  "foodName": "Chicken",
+                  "price": 10.5
+                }
+              ]
+            },
+            {
+              "id": "848cdfc2-a3e0-456b-8901-dc04b60754f0",
+              "stationName": "shanghai",
+              "storeName": "Good Taste",
+              "telephone": "6228480012",
+              "businessTime": "08:00-21:00",
+              "deliveryFee": 10,
+              "foodList": [
+                {
+                  "foodName": "Rice",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Chicken Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "a79682c9-ae58-4d05-8bc9-e1715dcc7d8e",
+              "stationName": "nanjing",
+              "storeName": "Burger King",
+              "telephone": "88348215681",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "c8e607bd-2d93-45ba-b9a4-a6e3630c346b",
+              "stationName": "nanjing",
+              "storeName": "McDonald's",
+              "telephone": "2836485",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Mac",
+                  "price": 2.2
+                },
+                {
+                  "foodName": "McChicken",
+                  "price": 1.5
+                }
+              ]
+            },
+            {
+              "id": "eb11be42-f259-4da3-99bd-457573b3a6b3",
+              "stationName": "beijing",
+              "storeName": "Perfect",
+              "telephone": "975335664",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "French Fries",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Vegetable Seafood Soup",
+                  "price": 2.5
+                }
+              ]
+            },
+            {
+              "id": "f49d9631-1438-47bd-8cd0-baa03c139a92",
+              "stationName": "nanjing",
+              "storeName": "Pizza Hut",
+              "telephone": "2382614",
+              "businessTime": "08:00-23:00",
+              "deliveryFee": 15,
+              "foodList": [
+                {
+                  "foodName": "Big Burger",
+                  "price": 1.2
+                },
+                {
+                  "foodName": "Bone Soup",
+                  "price": 2.5
+                }
+              ]
+            }
+          ]
+        },
+        "responseTimeMs": 14.744094000000018,
+        "bodySizeBytes": 2361,
+        "contentType": "application/json",
+        "contentEncoding": null,
+        "isEmpty": false,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": false,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": true,
+          "expectedStatus": 200,
+          "actualStatus": 200,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      }
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "passed": true,
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "actual": {
+        "statusCode": 403,
+        "headers": {
+          "content-length": "0",
+          "date": "Sun, 20 Dec 2026 03:36:27 GMT",
+          "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "x-xss-protection": "0"
+        },
+        "body": "",
+        "responseTimeMs": 6.8771019999999226,
+        "bodySizeBytes": 0,
+        "contentType": null,
+        "contentEncoding": null,
+        "isEmpty": true,
+        "corsHeaders": {
+          "allowOrigin": null,
+          "allowMethods": null,
+          "allowHeaders": null
+        },
+        "rateLimitHeaders": {
+          "limit": null,
+          "remaining": null,
+          "reset": null
+        },
+        "cacheHeaders": {
+          "etag": null,
+          "cacheControl": null,
+          "lastModified": null
+        },
+        "errorDetails": {
+          "isTimeout": false,
+          "isConnectionError": false,
+          "isServerError": false,
+          "isAuthError": false,
+          "isAuthzError": true,
+          "isNotFound": false,
+          "isValidationError": false,
+          "errorMessage": null,
+          "errorCode": null
+        },
+        "validation": {
+          "statusMatch": false,
+          "expectedStatus": 401,
+          "actualStatus": 403,
+          "statusInRange": true,
+          "bodyContainsMatch": true,
+          "bodyNotContainsMatch": true
+        }
+      },
+      "tokenUsed": "eyJhbGciOiJIUzI1NiJ9..."
+    }
+  ],
+  "summary": {
+    "overallPassed": true,
+    "failureReasons": [],
+    "executionTimeMs": 300
+  }
+}

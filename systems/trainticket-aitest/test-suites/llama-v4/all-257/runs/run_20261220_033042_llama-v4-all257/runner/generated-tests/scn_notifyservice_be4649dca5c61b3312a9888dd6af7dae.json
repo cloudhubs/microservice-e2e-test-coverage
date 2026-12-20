@@ -1,0 +1,185 @@
+{
+  "scenarioId": "scn_notifyservice:be4649dca5c61b3312a9888dd6af7dae",
+  "serviceName": "ts-notify-service",
+  "endpoint": "/api/v1/notifyservice/notification/order_cancel_success",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"shanghai\",\"price\":1.5,\"username\":\"Alice Zhang\",\"id\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"email\":\"13800000000\",\"startTime\":\"2026-12-01\",\"orderNumber\":\"1\",\"endPlace\":\"beijing\",\"seatNumber\":\"1\",\"seatClass\":\"1\",\"sendStatus\":\"1\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "shanghai",
+          "price": 1.5,
+          "username": "Alice Zhang",
+          "id": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "email": "13800000000",
+          "startTime": "2026-12-01",
+          "orderNumber": "1",
+          "endPlace": "beijing",
+          "seatNumber": "1",
+          "seatClass": "1",
+          "sendStatus": "1",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"shanghai\",\"price\":1.5,\"username\":\"Alice Zhang\",\"id\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"email\":\"13800000000\",\"startTime\":\"2026-12-01\",\"orderNumber\":\"1\",\"endPlace\":\"beijing\",\"seatNumber\":\"1\",\"seatClass\":\"1\",\"sendStatus\":\"1\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "shanghai",
+          "price": 1.5,
+          "username": "Alice Zhang",
+          "id": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "email": "13800000000",
+          "startTime": "2026-12-01",
+          "orderNumber": "1",
+          "endPlace": "beijing",
+          "seatNumber": "1",
+          "seatClass": "1",
+          "sendStatus": "1",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{}",
+        "bodyJson": "{\"startPlace\":\"shanghai\",\"price\":1.5,\"username\":\"Alice Zhang\",\"id\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"email\":\"13800000000\",\"startTime\":\"2026-12-01\",\"orderNumber\":\"1\",\"endPlace\":\"beijing\",\"seatNumber\":\"1\",\"seatClass\":\"1\",\"sendStatus\":\"1\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {},
+        "body": {
+          "startPlace": "shanghai",
+          "price": 1.5,
+          "username": "Alice Zhang",
+          "id": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "email": "13800000000",
+          "startTime": "2026-12-01",
+          "orderNumber": "1",
+          "endPlace": "beijing",
+          "seatNumber": "1",
+          "seatClass": "1",
+          "sendStatus": "1",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "is_public is true.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/notifyservice/notification/order_cancel_success",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"startPlace\":\"shanghai\",\"price\":1.5,\"username\":\"Alice Zhang\",\"id\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"email\":\"13800000000\",\"startTime\":\"2026-12-01\",\"orderNumber\":\"1\",\"endPlace\":\"beijing\",\"seatNumber\":\"1\",\"seatClass\":\"1\",\"sendStatus\":\"1\",\"date\":\"2026-12-01\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "startPlace": "shanghai",
+          "price": 1.5,
+          "username": "Alice Zhang",
+          "id": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "email": "13800000000",
+          "startTime": "2026-12-01",
+          "orderNumber": "1",
+          "endPlace": "beijing",
+          "seatNumber": "1",
+          "seatClass": "1",
+          "sendStatus": "1",
+          "date": "2026-12-01"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "INVALID_TOKEN is always denied.",
+      "sensitivityLevel": "LOW",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-18T00:40:51.502Z",
+  "llmModel": "llama3.1:8b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "order_cancel_success",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

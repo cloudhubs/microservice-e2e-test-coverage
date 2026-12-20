@@ -1,0 +1,215 @@
+{
+  "scenarioId": "scn_preserveservice:fbb390ff0f653ca58e11358f012aefd8",
+  "serviceName": "ts-preserve-service",
+  "endpoint": "/api/v1/preserveservice/preserve",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/preserveservice/preserve",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"stationName\":\"shanghai\",\"contactsId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"seatType\":1,\"foodType\":1,\"consigneePhone\":\"13800000000\",\"consigneeName\":\"Alice Zhang\",\"from\":\"shanghai\",\"foodName\":\"City Maps\",\"isWithin\":true,\"date\":\"2026-12-01\",\"handleDate\":\"2026-12-01\",\"foodPrice\":1.5,\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"storeName\":\"shanghai\",\"consigneeWeight\":1.5,\"accountId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"loginToken\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"assurance\":1,\"to\":\"shanghai\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationName": "shanghai",
+          "contactsId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "seatType": 1,
+          "foodType": 1,
+          "consigneePhone": "13800000000",
+          "consigneeName": "Alice Zhang",
+          "from": "shanghai",
+          "foodName": "City Maps",
+          "isWithin": true,
+          "date": "2026-12-01",
+          "handleDate": "2026-12-01",
+          "foodPrice": 1.5,
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "storeName": "shanghai",
+          "consigneeWeight": 1.5,
+          "accountId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "loginToken": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "assurance": 1,
+          "to": "shanghai"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/preserveservice/preserve",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"stationName\":\"shanghai\",\"contactsId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"seatType\":1,\"foodType\":1,\"consigneePhone\":\"13800000000\",\"consigneeName\":\"Alice Zhang\",\"from\":\"shanghai\",\"foodName\":\"City Maps\",\"isWithin\":true,\"date\":\"2026-12-01\",\"handleDate\":\"2026-12-01\",\"foodPrice\":1.5,\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"storeName\":\"shanghai\",\"consigneeWeight\":1.5,\"accountId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"loginToken\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"assurance\":1,\"to\":\"shanghai\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationName": "shanghai",
+          "contactsId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "seatType": 1,
+          "foodType": 1,
+          "consigneePhone": "13800000000",
+          "consigneeName": "Alice Zhang",
+          "from": "shanghai",
+          "foodName": "City Maps",
+          "isWithin": true,
+          "date": "2026-12-01",
+          "handleDate": "2026-12-01",
+          "foodPrice": 1.5,
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "storeName": "shanghai",
+          "consigneeWeight": 1.5,
+          "accountId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "loginToken": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "assurance": 1,
+          "to": "shanghai"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in allowed_roles.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/preserveservice/preserve",
+        "headersJson": "{}",
+        "bodyJson": "{\"stationName\":\"shanghai\",\"contactsId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"seatType\":1,\"foodType\":1,\"consigneePhone\":\"13800000000\",\"consigneeName\":\"Alice Zhang\",\"from\":\"shanghai\",\"foodName\":\"City Maps\",\"isWithin\":true,\"date\":\"2026-12-01\",\"handleDate\":\"2026-12-01\",\"foodPrice\":1.5,\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"storeName\":\"shanghai\",\"consigneeWeight\":1.5,\"accountId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"loginToken\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"assurance\":1,\"to\":\"shanghai\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {},
+        "body": {
+          "stationName": "shanghai",
+          "contactsId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "seatType": 1,
+          "foodType": 1,
+          "consigneePhone": "13800000000",
+          "consigneeName": "Alice Zhang",
+          "from": "shanghai",
+          "foodName": "City Maps",
+          "isWithin": true,
+          "date": "2026-12-01",
+          "handleDate": "2026-12-01",
+          "foodPrice": 1.5,
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "storeName": "shanghai",
+          "consigneeWeight": 1.5,
+          "accountId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "loginToken": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "assurance": 1,
+          "to": "shanghai"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "rationale": "is_public is false, so a call without a token is denied.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/preserveservice/preserve",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\",\"Content-Type\":\"application/json\"}",
+        "bodyJson": "{\"stationName\":\"shanghai\",\"contactsId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"seatType\":1,\"foodType\":1,\"consigneePhone\":\"13800000000\",\"consigneeName\":\"Alice Zhang\",\"from\":\"shanghai\",\"foodName\":\"City Maps\",\"isWithin\":true,\"date\":\"2026-12-01\",\"handleDate\":\"2026-12-01\",\"foodPrice\":1.5,\"tripId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"storeName\":\"shanghai\",\"consigneeWeight\":1.5,\"accountId\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"loginToken\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"assurance\":1,\"to\":\"shanghai\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "stationName": "shanghai",
+          "contactsId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "seatType": 1,
+          "foodType": 1,
+          "consigneePhone": "13800000000",
+          "consigneeName": "Alice Zhang",
+          "from": "shanghai",
+          "foodName": "City Maps",
+          "isWithin": true,
+          "date": "2026-12-01",
+          "handleDate": "2026-12-01",
+          "foodPrice": 1.5,
+          "tripId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "storeName": "shanghai",
+          "consigneeWeight": 1.5,
+          "accountId": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "loginToken": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "assurance": 1,
+          "to": "shanghai"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "INVALID_TOKEN is always denied.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-11-25T23:17:44.114Z",
+  "llmModel": "llama3.1:8b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "preserve",
+    "isIdempotent": false,
+    "sensitivityType": "PUBLIC",
+    "handlesPii": false,
+    "promptComplexity": "CHAIN_OF_THOUGHT"
+  }
+}

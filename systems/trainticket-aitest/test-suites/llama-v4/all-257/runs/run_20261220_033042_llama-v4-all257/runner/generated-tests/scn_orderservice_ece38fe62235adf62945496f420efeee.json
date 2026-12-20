@@ -1,0 +1,148 @@
+{
+  "scenarioId": "scn_orderservice:ece38fe62235adf62945496f420efeee",
+  "serviceName": "ts-order-service",
+  "endpoint": "/api/v1/orderservice/order/admin",
+  "method": "POST",
+  "testCases": [
+    {
+      "role": "ROLE_ADMIN",
+      "isAllowed": true,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderservice/order/admin",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_ADMIN}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"status\":1,\"price\":\"1.5\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_ADMIN}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_ADMIN}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "status": 1,
+          "price": "1.5"
+        }
+      },
+      "expected": {
+        "statusCode": 200,
+        "statusRange": "2xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_ADMIN is in allowed_roles.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ROLE_USER",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderservice/order/admin",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_ROLE_USER}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"status\":1,\"price\":\"1.5\"}",
+        "authPlaceholder": "{{TOKEN_ROLE_USER}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_ROLE_USER}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "status": 1,
+          "price": "1.5"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": []
+      },
+      "rationale": "ROLE_USER is in denied_roles.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "ANONYMOUS",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderservice/order/admin",
+        "headersJson": "{}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"status\":1,\"price\":\"1.5\"}",
+        "authPlaceholder": "NONE",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {},
+        "body": {
+          "contactsDocumentNumber": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "status": 1,
+          "price": "1.5"
+        }
+      },
+      "expected": {
+        "statusCode": 403,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          401
+        ]
+      },
+      "rationale": "is_public is false, so a call without a token is denied.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    },
+    {
+      "role": "INVALID_TOKEN",
+      "isAllowed": false,
+      "isInconsistencyRole": false,
+      "inconsistencyType": "",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/orderservice/order/admin",
+        "headersJson": "{\"Authorization\":\"Bearer {{TOKEN_INVALID}}\"}",
+        "bodyJson": "{\"contactsDocumentNumber\":\"0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364\",\"status\":1,\"price\":\"1.5\"}",
+        "authPlaceholder": "{{TOKEN_INVALID}}",
+        "pathParams": [],
+        "queryParams": [],
+        "headers": {
+          "Authorization": "Bearer {{TOKEN_INVALID}}"
+        },
+        "body": {
+          "contactsDocumentNumber": "0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364",
+          "status": 1,
+          "price": "1.5"
+        }
+      },
+      "expected": {
+        "statusCode": 401,
+        "statusRange": "4xx",
+        "bodyContains": [],
+        "alternateAcceptable": [
+          403
+        ]
+      },
+      "rationale": "INVALID_TOKEN is always denied.",
+      "sensitivityLevel": "HIGH",
+      "testPriority": "HIGH"
+    }
+  ],
+  "generatedAt": "2026-12-18T03:01:19.431Z",
+  "llmModel": "llama3.1:8b",
+  "llmProvider": "ollama",
+  "metadata": {
+    "resourceType": "admin",
+    "isIdempotent": false,
+    "sensitivityType": "INTERNAL",
+    "handlesPii": false,
+    "promptComplexity": "SIMPLE"
+  }
+}

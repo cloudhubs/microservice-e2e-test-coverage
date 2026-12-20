@@ -1,0 +1,10 @@
+[2026-12-20T03:36:43.893Z] [INFO] Executing tests for: /api/v1/stationservice/stations/name/0b9f6c52-71d3-4a86-9e0f-5c2d8a17b364
+[2026-12-20T03:36:43.893Z] [INFO] Base URL: http://localhost:8888
+  ✓ PASS ROLE_ADMIN (200)
+  ✓ PASS ROLE_USER (200)
+  ✗ FAIL ANONYMOUS expected 403, got 200
+  ✓ PASS INVALID_TOKEN (403)
+
+  Summary: 3/4 passed (75%)
+  1 test(s) failed
+[2026-12-20T03:36:44.151Z] [WARN] Some tests failed
